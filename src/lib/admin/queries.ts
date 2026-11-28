@@ -74,3 +74,18 @@ export async function adminReports(resolved = false) {
 export async function adminLog(target?: string, limit = 100) {
   return rpc<AdminLogEntry>("admin_log_list", { p_target: target ?? null, p_limit: limit });
 }
+
+export type ContactMessage = {
+  id: string; topic: import("@/lib/contact/options").ContactTopic; name: string; email: string; message: string; locale: string;
+  user_id: string | null; email_sent: boolean; created_at: string; handled_at: string | null; handled_by_name: string | null;
+};
+
+export async function adminContact(handled = false) {
+  return rpc<ContactMessage>("admin_contact_messages", { p_handled: handled, p_limit: 200 });
+}
+
+export async function adminContactOpen(): Promise<number> {
+  const supabase = await createClient();
+  const { data } = await supabase.rpc("admin_contact_open");
+  return Number(data ?? 0);
+}

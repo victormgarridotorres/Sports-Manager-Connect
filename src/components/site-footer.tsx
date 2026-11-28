@@ -28,6 +28,7 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Messages })
               { href: "/community", label: dict.community.crumb },
               { href: "/plans", label: dict.nav.plans },
               { href: "/partners", label: dict.partnersPage.crumb },
+              { href: "/contact", label: dict.contact.crumb },
             ].map((l) => (
               <li key={l.href}>
                 <Link href={`/${locale}${l.href}`} className="hover:text-white">

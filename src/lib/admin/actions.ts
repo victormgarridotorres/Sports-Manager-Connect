@@ -67,3 +67,32 @@ export async function resolveReports(fd: FormData): Promise<void> {
   if (error) console.error("[admin:reports]", error.code, error.message);
   refresh();
 }
+
+export async function markContact(fd: FormData): Promise<void> {
+  const parsed = z.object({ id, handled: z.enum(["1", "0"]) }).safeParse({ id: fd.get("id"), handled: fd.get("handled") });
+  if (!parsed.success) return;
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("admin_contact_handle", { p_id: parsed.data.id, p_handled: parsed.data.handled === "1" });
+  if (error) console.error("[admin:contact]", error.code, error.message);
+  refresh();
+}
+
+export type MailTestState = { status: "idle" } | { status: "ok"; to: string } | { status: "error"; reason: string; detail: string };
+
+/** Envía un email de prueba desde el buzón configurado y devuelve el error exacto si falla. */
+export async function testEmail(): Promise<MailTestState> {
+  const supabase = await createClient();
+  const { data: isAdmin } = await supabase.rpc("is_admin");
+  if (isAdmin !== true) return { status: "error", reason: "not_allowed", detail: "" };
+  const { mailConfig, sendMail } = await import("@/lib/email/mailer");
+  const cfg = mailConfig();
+  if (!cfg) return { status: "error", reason: "not_configured", detail: "" };
+  const res = await sendMail({
+    to: cfg.contactTo,
+    subject: "✓ Prueba de correo · Sports Manager Connect",
+    text: `El correo de la web funciona: este email ha salido de ${cfg.user} por ${cfg.host}:${cfg.port}.`,
+  });
+  if (res.ok) return { status: "ok", to: cfg.contactTo };
+  const [reason, ...rest] = res.error.split(": ");
+  return { status: "error", reason, detail: rest.join(": ") };
+}

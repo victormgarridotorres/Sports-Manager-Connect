@@ -277,6 +277,7 @@ const de: Messages = {
       newsTitle: "Zwischen 5 und 200 Zeichen.",
       newsSummary: "Schreib eine Zusammenfassung mit mindestens 20 Zeichen.",
       newsBody: "Schreib den Text des Artikels (oder importiere einen mit Link zur Quelle).",
+      contactMessage: "Schreib mindestens 10 Zeichen."
     },
   },
   dashboard: {
@@ -1147,7 +1148,8 @@ const de: Messages = {
       "verifications": "Verifizierungen",
       "users": "Nutzer/innen",
       "reports": "Meldungen",
-      "log": "Protokoll"
+      "log": "Protokoll",
+      "contact": "Kontakt"
     },
     "todo": "Offen",
     "figures": "Die Plattform",
@@ -1164,7 +1166,8 @@ const de: Messages = {
       "signups7d": "Anmeldungen (7 Tage)",
       "messages7d": "Nachrichten (7 Tage)",
       "forum7d": "Forumsbeiträge (7 Tage)",
-      "hidden": "Ausgeblendete Foreninhalte"
+      "hidden": "Ausgeblendete Foreninhalte",
+      "contact": "Kontaktnachrichten"
     },
     "users": {
       "search": "Suchen",
@@ -1269,8 +1272,78 @@ const de: Messages = {
       "staffOn": "Zugang gegeben",
       "staffOff": "Zugang entfernt",
       "reportHide": "Gemeldeter Inhalt entfernt",
-      "reportDismiss": "Meldung abgewiesen"
+      "reportDismiss": "Meldung abgewiesen",
+      "contactHandled": "Kontaktnachricht erledigt",
+      "contactReopened": "Kontaktnachricht wieder geöffnet"
+    },
+    "contact": {
+      "lead": "Nachrichten aus dem Kontaktformular. Sie kommen auch per E-Mail an info@; hier kannst du erledigte markieren.",
+      "open": "Offen",
+      "handled": "Erledigt",
+      "empty": "Keine offenen Nachrichten. 🎉",
+      "emptyHandled": "Noch keine erledigten Nachrichten.",
+      "emailed": "An info@ gesendet",
+      "notEmailed": "Konnte nicht per E-Mail gesendet werden",
+      "member": "Ist Mitglied",
+      "handledBy": "Erledigt von",
+      "reply": "Antworten",
+      "markHandled": "Als erledigt markieren",
+      "reopen": "Wieder öffnen"
+    },
+    "mail": {
+      "title": "E-Mail der Website",
+      "configured": "E-Mails der Website werden gesendet von:",
+      "notConfigured": "E-Mail ist auf diesem Computer nicht eingerichtet: Das Passwort fehlt in der Datei .env.local.",
+      "test": "E-Mail testen",
+      "sending": "Wird gesendet…",
+      "ok": "Es funktioniert! Wir haben eine Test-E-Mail an {to} gesendet. Schau in deinen Posteingang (und in den Spam-Ordner).",
+      "reasons": {
+        "not_configured": "E-Mail ist noch nicht eingerichtet: Füge SMTP_PASS zur Datei .env.local hinzu und starte die Website neu.",
+        "auth_failed": "IONOS lehnt Benutzername oder Passwort ab. Prüfe das Passwort von info@ in .env.local (in einfachen Anführungszeichen).",
+        "connection_failed": "Keine Verbindung zum Mailserver. Versuche Port 465 statt 587 oder prüfe den Servernamen.",
+        "rejected": "IONOS hat den Versand abgelehnt (Absender oder Empfänger nicht erlaubt).",
+        "other": "Die E-Mail konnte nicht gesendet werden.",
+        "not_allowed": "Nur die Verwaltung kann diesen Test ausführen."
+      }
     }
+  },
+  contact: {
+    "crumb": "Kontakt",
+    "eyebrow": "Lass uns reden",
+    "title": "*Kontaktiere* uns",
+    "lead": "Du hast eine Frage, möchtest mit uns zusammenarbeiten oder brauchst Hilfe mit deinem Konto? Schreib uns und wir antworten so schnell wie möglich.",
+    "topics": {
+      "general": "Allgemeine Anfrage",
+      "support": "Hilfe mit meinem Konto",
+      "partners": "Kooperationen und Sponsoring",
+      "press": "Presse",
+      "privacy": "Datenschutz und meine Daten"
+    },
+    "fields": {
+      "topic": "Anliegen",
+      "name": "Name",
+      "email": "E-Mail",
+      "message": "Nachricht"
+    },
+    "messagePlaceholder": "Sag uns, wie wir helfen können…",
+    "consent": "Ich habe gelesen und bin einverstanden, dass meine Daten zur Beantwortung dieser Nachricht verwendet werden, gemäß der",
+    "privacyLink": "Datenschutzerklärung",
+    "consentRequired": "Du musst die Datenschutzerklärung akzeptieren, um die Nachricht zu senden.",
+    "send": "Nachricht senden",
+    "sentTitle": "Nachricht gesendet!",
+    "sentText": "Danke für deine Nachricht. Wir haben dir eine Bestätigung per E-Mail geschickt und antworten so schnell wie möglich.",
+    "backHome": "Zur Startseite",
+    "directTitle": "Lieber per E-Mail?",
+    "directText": "Du kannst uns auch direkt schreiben an:",
+    "timeTitle": "Antwortzeit",
+    "timeText": "Wir antworten meist innerhalb von 1–2 Werktagen.",
+    "mailTag": "Web-Kontakt",
+    "mailIntro": "Neue Nachricht über das Kontaktformular der Website. Klicke auf „Antworten“, um direkt zu antworten.",
+    "mailLanguage": "Sprache",
+    "mailFooter": "Eingegangen über das Kontaktformular von sportsmanagerconnect.es. Sie ist auch im Verwaltungsbereich → Kontakt gespeichert.",
+    "ackSubject": "Wir haben deine Nachricht erhalten – Sports Manager Connect",
+    "ackHello": "Hallo {name},",
+    "ackBody": "Danke für deine Nachricht. Wir haben sie erhalten und antworten so schnell wie möglich von dieser Adresse aus. Du musst auf diese E-Mail nicht antworten."
   },
   common: {
     loading: "Wird geladen…",

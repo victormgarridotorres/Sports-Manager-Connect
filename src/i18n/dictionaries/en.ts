@@ -277,6 +277,7 @@ const en: Messages = {
       newsTitle: "Between 5 and 200 characters.",
       newsSummary: "Write a summary of at least 20 characters.",
       newsBody: "Write the story's text (or import one with a link to the source).",
+      contactMessage: "Write at least 10 characters."
     },
   },
   dashboard: {
@@ -1147,7 +1148,8 @@ const en: Messages = {
       "verifications": "Verifications",
       "users": "Users",
       "reports": "Reports",
-      "log": "Log"
+      "log": "Log",
+      "contact": "Contact"
     },
     "todo": "To do",
     "figures": "The platform",
@@ -1164,7 +1166,8 @@ const en: Messages = {
       "signups7d": "Sign-ups (7 days)",
       "messages7d": "Messages (7 days)",
       "forum7d": "Forum posts (7 days)",
-      "hidden": "Hidden forum content"
+      "hidden": "Hidden forum content",
+      "contact": "Contact messages"
     },
     "users": {
       "search": "Search",
@@ -1269,8 +1272,78 @@ const en: Messages = {
       "staffOn": "Access granted",
       "staffOff": "Access removed",
       "reportHide": "Reported content removed",
-      "reportDismiss": "Report dismissed"
+      "reportDismiss": "Report dismissed",
+      "contactHandled": "Contact message dealt with",
+      "contactReopened": "Contact message reopened"
+    },
+    "contact": {
+      "lead": "Messages from the contact form. They also arrive by email at info@; here you can mark the ones already dealt with.",
+      "open": "Pending",
+      "handled": "Dealt with",
+      "empty": "No pending messages. 🎉",
+      "emptyHandled": "No messages dealt with yet.",
+      "emailed": "Sent to info@",
+      "notEmailed": "Couldn't be sent by email",
+      "member": "Is a member",
+      "handledBy": "Dealt with by",
+      "reply": "Reply",
+      "markHandled": "Mark as dealt with",
+      "reopen": "Back to pending"
+    },
+    "mail": {
+      "title": "Website email",
+      "configured": "Website emails are sent from:",
+      "notConfigured": "Email isn't configured on this computer: the password is missing from the .env.local file.",
+      "test": "Test email",
+      "sending": "Sending…",
+      "ok": "It works! We've sent a test email to {to}. Check your inbox (and the spam folder).",
+      "reasons": {
+        "not_configured": "Email isn't set up yet: add SMTP_PASS to the .env.local file and restart the website.",
+        "auth_failed": "IONOS rejects the username or password. Check the info@ password in .env.local (in single quotes).",
+        "connection_failed": "Can't connect to the mail server. Try port 465 instead of 587, or check the server name.",
+        "rejected": "IONOS rejected the message (sender or recipient not allowed).",
+        "other": "The email couldn't be sent.",
+        "not_allowed": "Only admins can run this test."
+      }
     }
+  },
+  contact: {
+    "crumb": "Contact",
+    "eyebrow": "Let's talk",
+    "title": "*Contact* us",
+    "lead": "Got a question, want to work with us or need help with your account? Write to us and we'll get back to you as soon as possible.",
+    "topics": {
+      "general": "General enquiry",
+      "support": "Help with my account",
+      "partners": "Partnerships and sponsorship",
+      "press": "Press",
+      "privacy": "Privacy and my data"
+    },
+    "fields": {
+      "topic": "Reason",
+      "name": "Name",
+      "email": "Email",
+      "message": "Message"
+    },
+    "messagePlaceholder": "Tell us how we can help…",
+    "consent": "I have read and agree to my data being used to answer this message, as described in the",
+    "privacyLink": "privacy policy",
+    "consentRequired": "You need to accept the privacy policy to send the message.",
+    "send": "Send message",
+    "sentTitle": "Message sent!",
+    "sentText": "Thanks for writing to us. We've sent you a confirmation email and will reply as soon as possible.",
+    "backHome": "Back to home",
+    "directTitle": "Prefer email?",
+    "directText": "You can also write to us directly at:",
+    "timeTitle": "Response time",
+    "timeText": "We usually reply within 1–2 working days.",
+    "mailTag": "Web contact",
+    "mailIntro": "New message from the website contact form. Press “Reply” to answer directly.",
+    "mailLanguage": "Language",
+    "mailFooter": "Received from the contact form on sportsmanagerconnect.es. It's also saved in the admin panel → Contact.",
+    "ackSubject": "We've received your message – Sports Manager Connect",
+    "ackHello": "Hi {name},",
+    "ackBody": "Thanks for writing to us. We've received your message and will reply as soon as possible from this same address. There's no need to answer this email."
   },
   common: {
     loading: "Loading…",

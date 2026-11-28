@@ -4,9 +4,9 @@ import { PageBody, SubHero } from "@/components/page-shell";
 import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/dictionaries/es";
 import { requireAdmin } from "@/lib/auth/dal";
-import { adminStats } from "@/lib/admin/queries";
+import { adminContactOpen, adminStats } from "@/lib/admin/queries";
 
-export type AdminTab = "overview" | "verifications" | "users" | "reports" | "log";
+export type AdminTab = "overview" | "verifications" | "users" | "reports" | "contact" | "log";
 
 /** Cabecera del panel (estática). */
 export function AdminHero({ locale, dict, current }: { locale: Locale; dict: Messages; current?: string }) {
@@ -25,12 +25,13 @@ export function AdminHero({ locale, dict, current }: { locale: Locale; dict: Mes
 export async function AdminFrame({ locale, dict, tab, next, children }: { locale: Locale; dict: Messages; tab: AdminTab; next: string; children: ReactNode }) {
   await requireAdmin(locale, next);
   const t = dict.admin;
-  const s = await adminStats();
+  const [s, contactOpen] = await Promise.all([adminStats(), adminContactOpen()]);
   const tabs: { key: AdminTab; href: string; label: string; badge?: number }[] = [
     { key: "overview", href: "/admin", label: t.tabs.overview },
     { key: "verifications", href: "/admin/verifications", label: t.tabs.verifications, badge: s?.pending_verifications },
     { key: "users", href: "/admin/users", label: t.tabs.users },
     { key: "reports", href: "/admin/reports", label: t.tabs.reports, badge: s?.open_reports },
+    { key: "contact", href: "/admin/contact", label: t.tabs.contact, badge: contactOpen },
     { key: "log", href: "/admin/log", label: t.tabs.log },
   ];
   return (

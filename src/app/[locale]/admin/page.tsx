@@ -3,11 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { LogList } from "@/components/admin/log-list";
+import { MailTest } from "@/components/admin/mail-test";
 import { AdminBody, AdminFrame, AdminHero } from "@/components/admin/shell";
 import { hasLocale, type Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/dictionaries/es";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { adminLog, adminStats } from "@/lib/admin/queries";
+import { adminContactOpen, adminLog, adminStats } from "@/lib/admin/queries";
+import { mailConfig } from "@/lib/email/mailer";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/admin">): Promise<Metadata> {
   const { locale } = await params;
@@ -35,12 +37,14 @@ export default async function AdminPage({ params }: PageProps<"/[locale]/admin">
 
 async function Overview({ locale, dict }: { locale: Locale; dict: Messages }) {
   const t = dict.admin;
-  const [s, log] = await Promise.all([adminStats(), adminLog(undefined, 12)]);
+  const [s, log, contactOpen] = await Promise.all([adminStats(), adminLog(undefined, 12), adminContactOpen()]);
+  const mail = mailConfig();
   if (!s) return <div className="card-box text-muted">{dict.auth.errors.generic}</div>;
   const n = (v: number) => v.toLocaleString(locale);
   const todo = [
     { v: s.pending_verifications, l: t.stats.pendingVerifications, href: "/admin/verifications" },
     { v: s.open_reports, l: t.stats.openReports, href: "/admin/reports" },
+    { v: contactOpen, l: t.stats.contact, href: "/admin/contact" },
     { v: s.news_drafts, l: t.stats.newsDrafts, href: "/news/editor" },
     { v: s.suspended, l: t.stats.suspended, href: "/admin/users?filter=suspended" },
   ];
@@ -64,7 +68,7 @@ async function Overview({ locale, dict }: { locale: Locale; dict: Messages }) {
         <h2 id="todo" className="mb-3 text-[13px] font-bold tracking-wider text-on-dark-muted uppercase">
           {t.todo}
         </h2>
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {todo.map((x) => (
             <Link key={x.l} href={`/${locale}${x.href}`} className={`card-box admin-stat ${x.v > 0 ? "is-hot" : ""}`}>
               <b>{n(x.v)}</b>
@@ -93,6 +97,10 @@ async function Overview({ locale, dict }: { locale: Locale; dict: Messages }) {
             </div>
           ))}
         </div>
+      </section>
+      <section className="card-box" aria-labelledby="mail-title">
+        <h3 id="mail-title">{t.mail.title}</h3>
+        <MailTest t={t.mail} configured={!!mail} account={mail ? `${mail.user} · ${mail.host}:${mail.port}` : null} />
       </section>
       <section className="card-box" aria-labelledby="recent">
         <div className="mb-2 flex items-center justify-between gap-3">

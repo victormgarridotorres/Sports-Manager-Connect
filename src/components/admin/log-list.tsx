@@ -19,6 +19,10 @@ function describe(e: AdminLogEntry, dict: Messages) {
       return t.reportHide;
     case "report_dismiss":
       return t.reportDismiss;
+    case "contact_handled":
+      return t.contactHandled;
+    case "contact_reopened":
+      return t.contactReopened;
     default:
       return e.action;
   }

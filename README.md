@@ -294,18 +294,30 @@ No se han trasladado (a propósito) los datos de demostración del prototipo —
   `insert into public.admins (profile_id) values ('<tu id>');` — el resto se da de alta desde el panel.
 - BD (`supabase/migrations/20261203000000_admin.sql`). Para aplicarla: `npx supabase db push --remote`.
 
-## Correo (SMTP propio)
+## Correo (info@sportsmanagerconnect.es)
 
-- Los emails de la cuenta salen del buzón **info@sportsmanagerconnect.es** (IONOS,
-  `smtp.ionos.es:587`), con el nombre «Sports Manager Connect». Configurado en `supabase/config.toml`
-  (`[auth.email.smtp]`); la contraseña **no** está en el repositorio: se lee de la variable `SMTP_PASS`.
-- Plantillas propias en 5 idiomas (`supabase/templates/`): confirmar cuenta, recuperar contraseña,
-  cambio de email y aviso de contraseña cambiada. El idioma sale de la preferencia de la cuenta.
-- Límite: 30 emails por hora (`[auth.rate_limit] email_sent`). Súbelo si IONOS lo permite.
-- Para aplicar cambios de correo (pide la contraseña sin mostrarla):
-  `read -s SMTP_PASS && export SMTP_PASS && npx supabase config push`
-- Cuando la web esté publicada, cambia `site_url` por la dirección real para que los enlaces de los
-  emails apunten a ella.
+- **Todo el correo de la web usa info@sportsmanagerconnect.es** (IONOS, `smtp.ionos.es:587`):
+  - Emails de la cuenta (Supabase): confirmar alta, recuperar contraseña, cambio de email y aviso de
+    contraseña cambiada, en 5 idiomas (`supabase/templates/`).
+  - **Formulario de contacto** (`/{idioma}/contact`): llega a info@ con «Responder a» = quien escribe;
+    se envía un acuse de recibo en su idioma (sin copiar el mensaje, para que no sirva para spam).
+    Los mensajes también se guardan en **Administración → Contacto**, aunque falle el email.
+  - **Administración → Resumen → «Probar el correo»**: envía un email de prueba y, si falla, dice el
+    motivo (contraseña, servidor/puerto…).
+- **La contraseña solo está en `.env.local`** (privado, nunca se sube a GitHub):
+  ```
+  SMTP_HOST=smtp.ionos.es
+  SMTP_PORT=587
+  SMTP_USER=info@sportsmanagerconnect.es
+  SMTP_PASS='la-contraseña'
+  CONTACT_TO=info@sportsmanagerconnect.es
+  ```
+  Entre comillas simples. **Si la contraseña tiene `$`, escríbelo como `\$`.**
+- Para enviar la configuración de correo a Supabase: `npm run supabase:push` (lee `.env.local`; pide
+  confirmación, responde `y`).
+- Límite de Supabase: 30 emails/hora (`[auth.rate_limit] email_sent`).
+- Diagnóstico: arrancar con `SMTP_DEBUG=1 npm run dev` muestra la conversación con IONOS (sin contraseñas).
+- Al publicar la web, cambia `site_url` en `supabase/config.toml` por la dirección real.
 
 ## Textos legales
 

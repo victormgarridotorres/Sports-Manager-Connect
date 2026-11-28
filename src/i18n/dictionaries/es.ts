@@ -278,6 +278,7 @@ const es = {
       newsTitle: "Entre 5 y 200 caracteres.",
       newsSummary: "Escribe un resumen de al menos 20 caracteres.",
       newsBody: "Escribe el texto de la noticia (o importa una con enlace a la fuente).",
+      contactMessage: "Escribe al menos 10 caracteres."
     },
   },
   dashboard: {
@@ -1149,7 +1150,8 @@ const es = {
       "verifications": "Verificaciones",
       "users": "Usuarios",
       "reports": "Denuncias",
-      "log": "Registro"
+      "log": "Registro",
+      "contact": "Contacto"
     },
     "todo": "Pendiente",
     "figures": "La plataforma",
@@ -1166,7 +1168,8 @@ const es = {
       "signups7d": "Altas (7 días)",
       "messages7d": "Mensajes (7 días)",
       "forum7d": "Mensajes en el foro (7 días)",
-      "hidden": "Contenido oculto en el foro"
+      "hidden": "Contenido oculto en el foro",
+      "contact": "Mensajes de contacto"
     },
     "users": {
       "search": "Buscar",
@@ -1271,8 +1274,78 @@ const es = {
       "staffOn": "Acceso dado",
       "staffOff": "Acceso quitado",
       "reportHide": "Contenido denunciado retirado",
-      "reportDismiss": "Denuncia desestimada"
+      "reportDismiss": "Denuncia desestimada",
+      "contactHandled": "Mensaje de contacto atendido",
+      "contactReopened": "Mensaje de contacto reabierto"
+    },
+    "contact": {
+      "lead": "Mensajes del formulario de contacto. También llegan por email a info@; desde aquí puedes marcar los que ya están atendidos.",
+      "open": "Pendientes",
+      "handled": "Atendidos",
+      "empty": "No hay mensajes pendientes. 🎉",
+      "emptyHandled": "Todavía no hay mensajes atendidos.",
+      "emailed": "Enviado a info@",
+      "notEmailed": "No se pudo enviar por email",
+      "member": "Es usuario/a",
+      "handledBy": "Atendido por",
+      "reply": "Responder",
+      "markHandled": "Marcar como atendido",
+      "reopen": "Volver a pendiente"
+    },
+    "mail": {
+      "title": "Correo de la web",
+      "configured": "Los emails de la web salen de:",
+      "notConfigured": "El correo no está configurado en este ordenador: falta la contraseña en el fichero .env.local.",
+      "test": "Probar el correo",
+      "sending": "Enviando…",
+      "ok": "¡Funciona! Hemos enviado un email de prueba a {to}. Mira tu bandeja (y la carpeta de spam).",
+      "reasons": {
+        "not_configured": "Falta configurar el correo: añade SMTP_PASS al fichero .env.local y reinicia la web.",
+        "auth_failed": "IONOS rechaza el usuario o la contraseña. Revisa la contraseña de info@ en .env.local (entre comillas simples).",
+        "connection_failed": "No se puede conectar con el servidor de correo. Prueba con el puerto 465 en lugar de 587, o revisa el nombre del servidor.",
+        "rejected": "IONOS ha rechazado el envío (remitente o destinatario no permitido).",
+        "other": "No se ha podido enviar el email.",
+        "not_allowed": "Solo la administración puede hacer esta prueba."
+      }
     }
+  },
+  contact: {
+    "crumb": "Contacto",
+    "eyebrow": "Hablemos",
+    "title": "*Contacta* con nosotros",
+    "lead": "¿Tienes una duda, quieres colaborar o necesitas ayuda con tu cuenta? Escríbenos y te responderemos lo antes posible.",
+    "topics": {
+      "general": "Consulta general",
+      "support": "Ayuda con mi cuenta",
+      "partners": "Colaboraciones y patrocinio",
+      "press": "Prensa",
+      "privacy": "Privacidad y mis datos"
+    },
+    "fields": {
+      "topic": "Motivo",
+      "name": "Nombre",
+      "email": "Email",
+      "message": "Mensaje"
+    },
+    "messagePlaceholder": "Cuéntanos en qué podemos ayudarte…",
+    "consent": "He leído y acepto que se usen mis datos para responder a este mensaje, según la",
+    "privacyLink": "política de privacidad",
+    "consentRequired": "Tienes que aceptar la política de privacidad para enviar el mensaje.",
+    "send": "Enviar mensaje",
+    "sentTitle": "¡Mensaje enviado!",
+    "sentText": "Gracias por escribirnos. Te hemos enviado un email de confirmación y te responderemos lo antes posible.",
+    "backHome": "Volver al inicio",
+    "directTitle": "¿Prefieres el email?",
+    "directText": "También puedes escribirnos directamente a:",
+    "timeTitle": "Tiempo de respuesta",
+    "timeText": "Solemos responder en 1 o 2 días laborables.",
+    "mailTag": "Contacto web",
+    "mailIntro": "Nuevo mensaje desde el formulario de contacto de la web. Pulsa «Responder» para contestar directamente.",
+    "mailLanguage": "Idioma",
+    "mailFooter": "Recibido desde el formulario de contacto de sportsmanagerconnect.es. También está guardado en el panel de administración → Contacto.",
+    "ackSubject": "Hemos recibido tu mensaje – Sports Manager Connect",
+    "ackHello": "Hola, {name}:",
+    "ackBody": "Gracias por escribirnos. Hemos recibido tu mensaje y te responderemos lo antes posible desde esta misma dirección. No hace falta que contestes a este correo."
   },
   common: {
     loading: "Cargando…",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageBody, SubHero } from "@/components/page-shell";
 import { partners } from "@/content/partners";
@@ -50,9 +51,9 @@ export default async function PartnersPage({ params }: PageProps<"/[locale]/part
               <h3 className="!mb-1">{t.joinTitle}</h3>
               <p className="text-[14px] text-muted">{t.joinText}</p>
             </div>
-            <a href="mailto:info@sportsmanagerconnect.es" className="btn btn-gold">
+            <Link href={`/${locale}/contact?topic=partners`} className="btn btn-gold">
               {t.joinCta}
-            </a>
+            </Link>
           </div>
         </div>
       </PageBody>
