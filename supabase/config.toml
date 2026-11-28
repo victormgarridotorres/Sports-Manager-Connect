@@ -241,15 +241,15 @@ otp_length = 8
 # Number of seconds before the email OTP expires (defaults to 1 hour).
 otp_expiry = 3600
 
-# SMTP propio: buzón no-reply@ de IONOS. La contraseña NO está en este fichero:
+# SMTP propio: buzón info@ de IONOS. La contraseña NO está en este fichero:
 # se lee de la variable SMTP_PASS al ejecutar `npx supabase config push`.
 [auth.email.smtp]
 enabled = true
 host = "smtp.ionos.es"
 port = 587
-user = "no-reply@sportsmanagerconnect.es"
+user = "info@sportsmanagerconnect.es"
 pass = "env(SMTP_PASS)"
-admin_email = "no-reply@sportsmanagerconnect.es"
+admin_email = "info@sportsmanagerconnect.es"
 sender_name = "Sports Manager Connect"
 
 # Uncomment to customize email template

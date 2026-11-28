@@ -296,7 +296,7 @@ No se han trasladado (a propósito) los datos de demostración del prototipo —
 
 ## Correo (SMTP propio)
 
-- Los emails de la cuenta salen del buzón **no-reply@sportsmanagerconnect.es** (IONOS,
+- Los emails de la cuenta salen del buzón **info@sportsmanagerconnect.es** (IONOS,
   `smtp.ionos.es:587`), con el nombre «Sports Manager Connect». Configurado en `supabase/config.toml`
   (`[auth.email.smtp]`); la contraseña **no** está en el repositorio: se lee de la variable `SMTP_PASS`.
 - Plantillas propias en 5 idiomas (`supabase/templates/`): confirmar cuenta, recuperar contraseña,
