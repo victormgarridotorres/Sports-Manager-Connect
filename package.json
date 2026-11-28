@@ -9,7 +9,8 @@
     "lint": "eslint",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "supabase:push": "node scripts/supabase-push.mjs"
+    "supabase:push": "node scripts/supabase-push.mjs",
+    "import:users": "node scripts/import-wordpress-users.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

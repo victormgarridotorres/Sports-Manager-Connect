@@ -47,7 +47,7 @@ export function listingQuery(f: ListingFilters, overrides: Partial<ListingFilter
   return s ? `?${s}` : "";
 }
 
-export function listingRpcArgs(f: ListingFilters, scope: "board" | "mine" | "saved" | "applied" = "board", exclude?: string, limit = LISTINGS_PAGE_SIZE) {
+export function listingRpcArgs(f: ListingFilters, scope: "board" | "mine" | "saved" | "applied" | "archive" = "board", exclude?: string, limit = LISTINGS_PAGE_SIZE) {
   return {
     p_query: f.q ?? null,
     p_country: f.country ?? null,

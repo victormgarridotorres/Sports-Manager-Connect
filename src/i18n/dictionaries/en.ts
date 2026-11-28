@@ -649,6 +649,8 @@ const en: Messages = {
     "goMove": "Explore Move"
   },
   listings: {
+    "archiveTitle": "Previous listings",
+    "archiveHint": "Listings that have already closed. They no longer accept applications.",
     "crumb": "Listings",
     "eyebrow": "Jobs board",
     "title": "*Listings*: post or find your next opportunity",
@@ -1344,6 +1346,26 @@ const en: Messages = {
     "ackSubject": "We've received your message – Sports Manager Connect",
     "ackHello": "Hi {name},",
     "ackBody": "Thanks for writing to us. We've received your message and will reply as soon as possible from this same address. There's no need to answer this email."
+  },
+  welcome: {
+    "crumb": "Welcome",
+    "eyebrow": "New website",
+    "title": "Welcome to the new *Sports Manager Connect*",
+    "lead": "Your account is already on the new platform. Before you continue, please accept the updated terms.",
+    "whatChanged": "What's new",
+    "points": [
+      "Move: search for and find players, professionals and clubs from all over the world.",
+      "Direct messages, listings, news and a community, in 5 languages.",
+      "The platform is for over-18s only and your data is handled under the new privacy policy."
+    ],
+    "terms": "I have read and accept the",
+    "legalNotice": "legal notice",
+    "and": "and the",
+    "privacy": "privacy policy",
+    "adult": "I confirm I am 18 or over.",
+    "marketing": "I'd like to receive Sports Manager Connect news by email (optional).",
+    "accept": "Accept and continue",
+    "notInterested": "Don't want to continue on the new website? Write to us and we'll delete your account:"
   },
   common: {
     loading: "Loading…",

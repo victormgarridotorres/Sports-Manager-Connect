@@ -31,6 +31,8 @@ export type Account = {
   isAdmin: boolean;
   /** Cuenta suspendida por la administración: sin permisos. */
   suspended: boolean;
+  /** Cuenta importada de la web anterior que aún no ha aceptado las condiciones nuevas. */
+  needsConsent: boolean;
 };
 
 export const getAccount = cache(async (): Promise<Account | null> => {
@@ -40,11 +42,13 @@ export const getAccount = cache(async (): Promise<Account | null> => {
   if (!claims?.sub) return null;
 
   // El rol se lee SIEMPRE de public.profiles (no de user_metadata, que el usuario puede editar).
-  const [{ data: profile, error }, { data: isAdmin }, { data: moderation }] = await Promise.all([
+  const [{ data: profile, error }, { data: isAdmin }, { data: moderation }, { data: consent }] = await Promise.all([
     supabase.from("profiles").select("id, role, display_name, country, preferred_locale, verification_status").eq("id", claims.sub).single(),
     supabase.rpc("is_admin"),
     supabase.from("account_moderation").select("suspended_at").eq("profile_id", claims.sub).maybeSingle(),
+    supabase.from("account_private").select("terms_accepted_at, privacy_accepted_at, adult_confirmed_at").eq("profile_id", claims.sub).maybeSingle(),
   ]);
+  const needsConsent = !!consent && (!consent.terms_accepted_at || !consent.privacy_accepted_at || !consent.adult_confirmed_at);
 
   if (error || !profile) return null;
 
@@ -59,10 +63,11 @@ export const getAccount = cache(async (): Promise<Account | null> => {
     country: profile.country,
     preferredLocale: profile.preferred_locale,
     verificationStatus: status,
-    permissions: moderation?.suspended_at ? [] : effectivePermissions(role, status),
+    permissions: moderation?.suspended_at || needsConsent ? [] : effectivePermissions(role, status),
     lockedPermissions: lockedPermissions(role, status),
     isAdmin: isAdmin === true,
     suspended: !!moderation?.suspended_at,
+    needsConsent,
   };
 });
 
@@ -72,6 +77,10 @@ export async function requireAccount(locale: Locale, next?: string): Promise<Acc
   if (!account) {
     const qs = next ? `?next=${encodeURIComponent(next)}` : "";
     redirect(`/${locale}/login${qs}`);
+  }
+  // Cuentas importadas: primero aceptar las condiciones nuevas.
+  if (account.needsConsent) {
+    redirect(`/${locale}/welcome${next ? `?next=${encodeURIComponent(next)}` : ""}`);
   }
   return account;
 }

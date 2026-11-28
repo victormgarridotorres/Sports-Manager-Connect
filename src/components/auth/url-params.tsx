@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import type { Messages } from "@/i18n/dictionaries/es";
 import type { ErrorKey } from "@/lib/auth/form-state";
@@ -47,6 +47,24 @@ export function EmailConfirmedNotice({ text }: { text: string }) {
   return (
     <Suspense>
       <UrlNoticeInner text={text} />
+    </Suspense>
+  );
+}
+
+function PrefillEmailInner({ inputId }: { inputId: string }) {
+  const email = useSearchParams().get("email");
+  useEffect(() => {
+    const input = document.getElementById(inputId) as HTMLInputElement | null;
+    if (input && email && !input.value) input.value = email.slice(0, 254);
+  }, [email, inputId]);
+  return null;
+}
+
+/** Rellena el email desde ?email= (enlaces de los emails de bienvenida). */
+export function PrefillEmail({ inputId = "email" }: { inputId?: string }) {
+  return (
+    <Suspense>
+      <PrefillEmailInner inputId={inputId} />
     </Suspense>
   );
 }

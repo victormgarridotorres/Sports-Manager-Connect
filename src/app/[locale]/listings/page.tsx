@@ -45,6 +45,8 @@ async function Board({ locale, dict, searchParams }: { locale: Locale; dict: Mes
   const proType = account.role === "professional" ? await getProfessionalType(account.id) : null;
   const canPublish = publishableTypes(account.role, account.permissions, proType).length > 0;
   const { rows, total, error } = await searchListings(filters);
+  // Ofertas anteriores (cerradas, de la web antigua): solo en la primera página, como histórico.
+  const archive = filters.page === 1 ? (await searchListings(parseListingFilters({}), "archive", undefined, 6)).rows : [];
   const l = dict.listings;
   const now = await requestNow();
   const base = `/${locale}/listings`;
@@ -88,6 +90,19 @@ async function Board({ locale, dict, searchParams }: { locale: Locale; dict: Mes
           </div>
         )}
         <SimplePagination hrefFor={(p) => `${base}${listingQuery(filters, { page: p })}`} page={filters.page} total={total} pageSize={LISTINGS_PAGE_SIZE} t={dict.move} />
+        {archive.length ? (
+          <section className="mt-10" aria-labelledby="archive-title">
+            <h2 id="archive-title" className="mb-1 text-[18px] font-extrabold text-white">
+              {l.archiveTitle}
+            </h2>
+            <p className="mb-4 text-[13px] text-on-dark-muted">{l.archiveHint}</p>
+            <div className="tm-list opacity-90">
+              {archive.map((r) => (
+                <ListingRowCard key={r.id} row={r} locale={locale} dict={dict} now={now} />
+              ))}
+            </div>
+          </section>
+        ) : null}
       </div>
     </div>
   );

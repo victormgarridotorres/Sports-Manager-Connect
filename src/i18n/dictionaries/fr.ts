@@ -649,6 +649,8 @@ const fr: Messages = {
     "goMove": "Explorer Move"
   },
   listings: {
+    "archiveTitle": "Offres précédentes",
+    "archiveHint": "Offres déjà clôturées. Elles n'acceptent plus de candidatures.",
     "crumb": "Annonces",
     "eyebrow": "Tableau des offres",
     "title": "*Annonces* : publiez ou trouvez votre prochaine opportunité",
@@ -1344,6 +1346,26 @@ const fr: Messages = {
     "ackSubject": "Nous avons bien reçu votre message – Sports Manager Connect",
     "ackHello": "Bonjour {name},",
     "ackBody": "Merci de nous avoir écrit. Nous avons bien reçu votre message et vous répondrons dès que possible depuis cette même adresse. Inutile de répondre à cet e-mail."
+  },
+  welcome: {
+    "crumb": "Bienvenue",
+    "eyebrow": "Nouveau site",
+    "title": "Bienvenue sur le nouveau *Sports Manager Connect*",
+    "lead": "Votre compte est déjà sur la nouvelle plateforme. Avant de continuer, merci d'accepter les conditions mises à jour.",
+    "whatChanged": "Ce qui change",
+    "points": [
+      "Move : cherchez et trouvez joueurs/euses, professionnel(le)s et clubs du monde entier.",
+      "Messages directs, annonces, actualités et une communauté, en 5 langues.",
+      "La plateforme est réservée aux plus de 18 ans et vos données sont traitées selon la nouvelle politique de confidentialité."
+    ],
+    "terms": "J'ai lu et j'accepte les",
+    "legalNotice": "mentions légales",
+    "and": "et la",
+    "privacy": "politique de confidentialité",
+    "adult": "Je confirme avoir 18 ans ou plus.",
+    "marketing": "Je souhaite recevoir les nouveautés de Sports Manager Connect par e-mail (facultatif).",
+    "accept": "Accepter et entrer",
+    "notInterested": "Vous ne souhaitez pas continuer sur le nouveau site ? Écrivez-nous et nous supprimerons votre compte :"
   },
   common: {
     loading: "Chargement…",

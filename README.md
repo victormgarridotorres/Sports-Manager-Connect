@@ -319,6 +319,27 @@ No se han trasladado (a propósito) los datos de demostración del prototipo —
 - Diagnóstico: arrancar con `SMTP_DEBUG=1 npm run dev` muestra la conversación con IONOS (sin contraseñas).
 - Al publicar la web, cambia `site_url` en `supabase/config.toml` por la dirección real.
 
+## Datos de la web anterior (WordPress)
+
+- **72 noticias** (junio 2025 – mayo 2026) con sus fotos (`public/news/legacy/`, WebP) y fechas
+  originales: `supabase/migrations/20261205000000_legacy_news.sql`. Las direcciones antiguas redirigen a
+  las nuevas (`src/content/legacy-news.ts` + `src/proxy.ts`), igual que los textos legales y las
+  secciones /jugador, /club, /profesionales y /oferta.
+- **212 clubes** (nombre, liga, grupo y comunidad) en `club_directory`, para la futura sección de Ligas.
+  Los perfiles de **personas** del directorio antiguo (jugadores/profesionales cargados en bloque) **no**
+  se importan: no se registraron ni dieron su consentimiento.
+- **4 ofertas** antiguas, cerradas, a nombre del primer admin; se ven en el tablón como «Ofertas
+  anteriores» y no admiten candidaturas (`20261206000000_legacy_clubs_offers.sql`).
+- **Usuarios registrados**: `npm run import:users` (`scripts/import-wordpress-users.mjs`), en tu Mac:
+  1. Exporta los usuarios de WordPress a `imports/usuarios.csv` (carpeta privada, fuera de GitHub).
+  2. `npm run import:users -- imports/usuarios.csv` → solo analiza y muestra un resumen sin datos personales.
+  3. `npm run import:users -- imports/usuarios.csv --apply` → crea las cuentas (sin contraseña). Necesita
+     `SUPABASE_SECRET_KEY` en `.env.local`.
+  4. Al publicar: `npm run import:users -- --invite --site https://sportsmanagerconnect.es --max 50`
+     envía el email de bienvenida por lotes (enlace para crear contraseña).
+  Las cuentas importadas no tienen permisos ni son visibles hasta que, al entrar, aceptan las condiciones
+  nuevas y confirman que son mayores de edad (`/{idioma}/welcome`).
+
 ## Textos legales
 
 Copiados **literalmente** de la web actual (aviso legal, política de privacidad y de cookies) a

@@ -5,7 +5,7 @@ import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/dictionaries/es";
 import { requestPasswordReset } from "@/lib/auth/actions";
 import { Alert, Field, SubmitButton, useAuthForm } from "./form-ui";
-import { UrlError } from "./url-params";
+import { PrefillEmail, UrlError } from "./url-params";
 
 export function ForgotPasswordForm({ locale, t }: { locale: Locale; t: Messages["auth"] }) {
   const { state, pending, onSubmit, fields } = useAuthForm(requestPasswordReset);
@@ -20,6 +20,7 @@ export function ForgotPasswordForm({ locale, t }: { locale: Locale; t: Messages[
       <Field label={t.email} htmlFor="email" error={fields.email && t.fieldErrors[fields.email]}>
         <input id="email" name="email" type="email" autoComplete="email" required aria-invalid={!!fields.email} />
       </Field>
+      <PrefillEmail />
       <SubmitButton pending={pending}>{t.forgot.submit}</SubmitButton>
       <Link href={`/${locale}/login`} className="text-link border-t border-line pt-4 text-center text-[13.5px]">
         {t.forgot.back}

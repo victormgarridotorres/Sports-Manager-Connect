@@ -54,7 +54,7 @@ export type Candidate = {
   professional_type: ProfessionalType | null;
 };
 
-export async function searchListings(filters: ListingFilters, scope: "board" | "mine" | "saved" | "applied" = "board", exclude?: string, limit?: number) {
+export async function searchListings(filters: ListingFilters, scope: "board" | "mine" | "saved" | "applied" | "archive" = "board", exclude?: string, limit?: number) {
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("search_listings", listingRpcArgs(filters, scope, exclude, limit));
   if (error) {
