@@ -27,11 +27,15 @@ export function NewsMeta({ n, locale, t }: { n: NewsCard; locale: Locale; t: T }
   );
 }
 
-const Art = ({ n, className = "" }: { n: NewsCard; className?: string }) => (
-  <div aria-hidden className={`news-art ${sectionTone[n.section]} ${className}`}>
-    {sectionIcon[n.section]}
-  </div>
-);
+/** Foto de la noticia si la tiene; si no, el degradado con el icono de la sección. */
+const Art = ({ n, className = "" }: { n: NewsCard; className?: string }) =>
+  n.image_url ? (
+    <div aria-hidden className={`news-art has-photo ${className}`} style={{ backgroundImage: `url(${n.image_url})` }} />
+  ) : (
+    <div aria-hidden className={`news-art ${sectionTone[n.section]} ${className}`}>
+      {sectionIcon[n.section]}
+    </div>
+  );
 
 export function NewsLead({ n, locale, t }: { n: NewsCard; locale: Locale; t: T }) {
   return (

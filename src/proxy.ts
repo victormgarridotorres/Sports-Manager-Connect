@@ -6,6 +6,7 @@ import {
   negotiateLocale,
 } from "@/i18n/config";
 import { isLegalSlug } from "@/content/legal";
+import { legacyNews } from "@/content/legacy-news";
 import { roles } from "@/lib/auth/permissions";
 import { isForumCategory } from "@/lib/forum/options";
 import { redirectWithCookies, updateSession } from "@/lib/supabase/proxy";
@@ -24,6 +25,15 @@ export async function proxy(request: NextRequest) {
   // /auth/* (callbacks de Supabase) no lleva idioma; sólo refrescamos la sesión.
   if (pathname.startsWith("/auth/")) {
     return (await updateSession(request)).response;
+  }
+
+  // 0) Direcciones de la web anterior (WordPress): redirección permanente a la nueva.
+  const legacy = legacyRedirect(pathname);
+  if (legacy) {
+    const url = request.nextUrl.clone();
+    url.pathname = legacy;
+    url.search = "";
+    return NextResponse.redirect(url, 301);
   }
 
   // 1) Sin idioma en la URL -> redirigimos al preferido (cookie o Accept-Language).
@@ -91,6 +101,38 @@ export async function proxy(request: NextRequest) {
     response.cookies.set(LOCALE_COOKIE, locale, { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
   }
   return response;
+}
+
+const legacyPages: Record<string, string> = {
+  "politica-privacidad": "/es/legal/privacy",
+  "politica-de-privacidad": "/es/legal/privacy",
+  "aviso-legal": "/es/legal/legal-notice",
+  "politica-de-cookies": "/es/legal/cookies",
+  "noticias": "/es/news",
+  "blog": "/es/news",
+  "ofertas": "/es/listings",
+  "contacto": "/es/contact",
+  "jugadores": "/es/move",
+  "clubes": "/es/move",
+  "profesionales": "/es/move",
+};
+const legacySections: Record<string, string> = {
+  jugador: "/es/move",
+  club: "/es/move",
+  profesionales: "/es/move",
+  oferta: "/es/listings",
+  category: "/es/news",
+};
+
+function legacyRedirect(pathname: string): string | null {
+  const parts = pathname.split("/").filter(Boolean);
+  if (parts.length === 1) {
+    const slug = decodeURIComponent(parts[0]).toLowerCase();
+    if (legacyNews[slug]) return `/es/news/${legacyNews[slug]}`;
+    if (legacyPages[slug]) return legacyPages[slug];
+  }
+  if (parts.length >= 2 && legacySections[parts[0]]) return legacySections[parts[0]];
+  return null;
 }
 
 export const config = {

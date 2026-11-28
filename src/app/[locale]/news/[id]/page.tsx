@@ -102,6 +102,10 @@ async function Article({ locale, dict, n, preview, justPublished }: { locale: Lo
           <article className="card-box news-body min-w-0">
             {preview ? <div className="mb-4"><Alert tone="warning">{t.previewDraft}</Alert></div> : null}
             {justPublished ? <div className="mb-4"><Alert tone="success">{t.editor.publishedOk}</Alert></div> : null}
+            {n.image_url ? (
+              // eslint-disable-next-line @next/next/no-img-element -- foto propia ya optimizada (WebP)
+              <img src={n.image_url} alt="" className="news-hero-img" />
+            ) : null}
             {n.summary ? <p className="news-standfirst">{n.summary}</p> : null}
             {body.map((p, i) => (
               <p key={i}>{p}</p>

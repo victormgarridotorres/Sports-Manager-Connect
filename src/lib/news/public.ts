@@ -19,11 +19,12 @@ export type NewsCard = {
   summary: string | null;
   source_name: string | null;
   author_name: string | null;
+  image_url: string | null;
   published_at: string;
 };
 export type NewsArticle = NewsCard & { body: string | null; source_url: string | null; updated_at: string };
 
-const CARD = "id, section, country, competition, language, title, summary, source_name, author_name, published_at";
+const CARD = "id, section, country, competition, language, title, summary, source_name, author_name, image_url, published_at";
 
 export type NewsFilters = { section?: NewsSection; country?: string; page?: number };
 

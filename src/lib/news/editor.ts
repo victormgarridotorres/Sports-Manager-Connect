@@ -13,6 +13,7 @@ export type EditorArticle = {
   summary: string | null;
   body: string | null;
   author_name: string | null;
+  image_url: string | null;
   source_name: string | null;
   source_url: string | null;
   source_published_at: string | null;
@@ -34,7 +35,7 @@ export type NewsSource = {
   last_error: string | null;
 };
 
-const COLS = "id, status, section, country, competition, language, title, summary, body, author_name, source_name, source_url, source_published_at, published_at, created_at";
+const COLS = "id, status, section, country, competition, language, title, summary, body, author_name, image_url, source_name, source_url, source_published_at, published_at, created_at";
 
 export async function isNewsEditor(): Promise<boolean> {
   const supabase = await createClient();
