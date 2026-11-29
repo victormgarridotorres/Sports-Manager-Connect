@@ -55,7 +55,7 @@ export function LanguageMenu({ locale, label }: { locale: Locale; label: string 
 }
 
 /** Píldoras de idioma del pie de página. */
-export function LanguagePills({ locale }: { locale: Locale }) {
+export function LanguagePills({ locale, light = false }: { locale: Locale; light?: boolean }) {
   const router = useRouter();
   return (
     <div className="flex flex-wrap gap-2.5">
@@ -65,10 +65,17 @@ export function LanguagePills({ locale }: { locale: Locale }) {
           type="button"
           lang={l}
           title={localeNames[l]}
+          aria-label={localeNames[l]}
           aria-current={l === locale ? "true" : undefined}
           onClick={() => l !== locale && router.push(localizedPath(l))}
           className={`rounded-full border px-[11px] py-[5px] ${
-            l === locale ? "border-white bg-white font-bold text-night" : "border-white/15 hover:border-white/40"
+            light
+              ? l === locale
+                ? "border-ink bg-ink font-bold text-white"
+                : "border-line text-ink hover:border-ink/40"
+              : l === locale
+                ? "border-white bg-white font-bold text-night"
+                : "border-white/15 hover:border-white/40"
           }`}
         >
           {l.toUpperCase()}

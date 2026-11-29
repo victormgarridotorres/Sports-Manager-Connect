@@ -18,6 +18,8 @@ const pt: Messages = {
     language: "Idioma",
     account: "Menu da conta",
     plans: "Planos",
+    menu: "Menu principal",
+    skip: "Saltar para o conteúdo",
   },
   home: {
     title: "O ecossistema global do *andebol* começa aqui.",
@@ -549,6 +551,7 @@ const pt: Messages = {
     "cancel": "Cancelar"
   },
   publicProfile: {
+    "metaTitle": "Perfil",
     "unavailableTitle": "Perfil não disponível",
     "unavailableBody": "Este perfil não existe ou o seu dono decidiu mostrá-lo só a clubes e profissionais verificados.",
     "foundedIn": "Fundado em {year}",
@@ -1366,6 +1369,13 @@ const pt: Messages = {
     "marketing": "Quero receber novidades da Sports Manager Connect por email (opcional).",
     "accept": "Aceitar e entrar",
     "notInterested": "Não queres continuar no novo site? Escreve-nos e eliminamos a tua conta:"
+  },
+  notFound: {
+    meta: "Página não encontrada",
+    eyebrow: "Erro 404",
+    title: "Não encontrámos esta *página*",
+    lead: "O link pode estar desatualizado ou a página pode ter mudado de lugar. Experimente uma destas secções:",
+    home: "Voltar ao início",
   },
   common: {
     loading: "A carregar…",

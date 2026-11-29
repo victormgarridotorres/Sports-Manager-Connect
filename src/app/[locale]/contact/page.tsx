@@ -35,14 +35,14 @@ export default async function ContactPage({ params, searchParams }: Props) {
           </div>
           <aside className="flex flex-col">
             <div className="side-card">
-              <h4>{t.directTitle}</h4>
+              <h2>{t.directTitle}</h2>
               <p className="mb-2 text-[13.5px] text-muted">{t.directText}</p>
               <a href="mailto:info@sportsmanagerconnect.es" className="font-bold break-all text-gold-deep">
                 info@sportsmanagerconnect.es
               </a>
             </div>
             <div className="side-card">
-              <h4>{t.timeTitle}</h4>
+              <h2>{t.timeTitle}</h2>
               <p className="text-[13.5px] text-muted">{t.timeText}</p>
             </div>
           </aside>

@@ -7,36 +7,50 @@ import { unreadCount } from "@/lib/messages/queries";
 import { AccountMenu } from "./account-menu";
 import { Brand } from "./brand";
 import { LanguageMenu } from "./language-menu";
+import { MobileNav } from "./mobile-nav";
 
 export function SiteHeader({ locale, dict }: { locale: Locale; dict: Messages }) {
+  const links = [
+    { href: `/${locale}/move`, label: "Move" },
+    { href: `/${locale}/listings`, label: dict.listings.crumb },
+    { href: `/${locale}/news`, label: dict.news.crumb },
+    { href: `/${locale}/community`, label: dict.community.crumb },
+    { href: `/${locale}/plans`, label: dict.nav.plans, wide: true },
+  ];
+  const mobileLinks = [
+    { href: `/${locale}`, label: dict.nav.home },
+    ...links,
+    { href: `/${locale}/partners`, label: dict.partnersPage.crumb },
+    { href: `/${locale}/contact`, label: dict.contact.crumb },
+  ];
   return (
+    <>
+    <a href="#main" className="skip-link">
+      {dict.nav.skip}
+    </a>
     <header className="sticky top-0 z-50 border-b border-white/5 bg-[rgba(18,19,26,.92)] backdrop-blur-md">
       <div className="wrap flex h-[76px] items-center justify-between gap-2 sm:gap-3">
         <Brand locale={locale} title={dict.meta.title} />
         <div className="flex flex-none items-center gap-2 sm:gap-3">
-          <Link href={`/${locale}/move`} className="hidden text-sm font-semibold text-[#c6c8d2] hover:text-white md:inline">
-            Move
-          </Link>
-          <Link href={`/${locale}/listings`} className="hidden text-sm font-semibold text-[#c6c8d2] hover:text-white md:inline">
-            {dict.listings.crumb}
-          </Link>
-          <Link href={`/${locale}/news`} className="hidden text-sm font-semibold text-[#c6c8d2] hover:text-white lg:inline">
-            {dict.news.crumb}
-          </Link>
-          <Link href={`/${locale}/community`} className="hidden text-sm font-semibold text-[#c6c8d2] hover:text-white md:inline">
-            {dict.community.crumb}
-          </Link>
-          <Link href={`/${locale}/plans`} className="mr-1 hidden text-sm font-semibold text-[#c6c8d2] hover:text-white md:inline">
-            {dict.nav.plans}
-          </Link>
-          <LanguageMenu locale={locale} label={dict.nav.language} />
+          <nav aria-label={dict.nav.menu} className="hidden items-center gap-2 md:flex lg:gap-3">
+            {links.map((l) => (
+              <Link key={l.href} href={l.href} className={`text-sm font-semibold text-[#c6c8d2] hover:text-white ${l.wide ? "hidden lg:inline" : ""}`}>
+                {l.label}
+              </Link>
+            ))}
+          </nav>
+          <div className="max-sm:hidden">
+            <LanguageMenu locale={locale} label={dict.nav.language} />
+          </div>
           {/* La sesión se lee en tiempo de petición: va en Suspense para no bloquear la página. */}
           <Suspense fallback={<span className="w-10" />}>
             <AuthNav locale={locale} dict={dict} />
           </Suspense>
+          <MobileNav locale={locale} label={dict.nav.menu} languageLabel={dict.nav.language} items={mobileLinks} />
         </div>
       </div>
     </header>
+    </>
   );
 }
 
@@ -87,6 +101,7 @@ async function AuthNav({ locale, dict }: { locale: Locale; dict: Messages }) {
         favorites: dict.favorites.crumb,
         listings: dict.listings.crumb,
         community: dict.community.crumb,
+        news: dict.news.crumb,
         messages: dict.messages.crumb,
         admin: dict.admin.crumb,
       }}

@@ -107,7 +107,7 @@ function Row({ a, locale, dict, selectable }: { a: EditorArticle; locale: Locale
         <input type="checkbox" name="ids" value={a.id} aria-label={format(t.selectRow, { title: a.title })} className="mt-1 size-4 flex-none accent-[var(--gold)]" />
       ) : null}
       <div className="min-w-0 flex-1">
-        <h4>{a.title}</h4>
+        <h2>{a.title}</h2>
         <p>
           {a.source_name ? `📡 ${a.source_name} · ` : `✏️ ${t.original} · `}
           {dict.news.sections[a.section]} · {a.country ? countryFlag(a.country) : "🌍"} · {a.language.toUpperCase()} · {newsDate(when, locale)}

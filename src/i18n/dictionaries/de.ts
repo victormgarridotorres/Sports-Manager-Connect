@@ -18,6 +18,8 @@ const de: Messages = {
     language: "Sprache",
     account: "Kontomenü",
     plans: "Tarife",
+    menu: "Hauptmenü",
+    skip: "Zum Inhalt springen",
   },
   home: {
     title: "Das globale *Handball*-Ökosystem beginnt hier.",
@@ -549,6 +551,7 @@ const de: Messages = {
     "cancel": "Abbrechen"
   },
   publicProfile: {
+    "metaTitle": "Profil",
     "unavailableTitle": "Profil nicht verfügbar",
     "unavailableBody": "Dieses Profil existiert nicht oder ist nur für verifizierte Vereine und Fachleute sichtbar.",
     "foundedIn": "Gegründet {year}",
@@ -1366,6 +1369,13 @@ const de: Messages = {
     "marketing": "Ich möchte Neuigkeiten von Sports Manager Connect per E-Mail erhalten (optional).",
     "accept": "Akzeptieren und weiter",
     "notInterested": "Du möchtest nicht auf der neuen Website weitermachen? Schreib uns und wir löschen dein Konto:"
+  },
+  notFound: {
+    meta: "Seite nicht gefunden",
+    eyebrow: "Fehler 404",
+    title: "Diese *Seite* gibt es nicht",
+    lead: "Der Link ist vielleicht veraltet oder die Seite wurde verschoben. Versuche einen dieser Bereiche:",
+    home: "Zur Startseite",
   },
   common: {
     loading: "Wird geladen…",

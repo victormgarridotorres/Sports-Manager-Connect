@@ -48,7 +48,7 @@ export default async function NewsPage({ params, searchParams }: Props) {
             </Suspense>
             <OpinionCard locale={locale} dict={dict} />
             <div className="side-card">
-              <h4>{t.debateTitle}</h4>
+              <h2>{t.debateTitle}</h2>
               <p className="mb-3 text-[13px] text-muted">{t.debateText}</p>
               <Link href={`/${locale}/community`} className="btn btn-gold btn-sm">
                 {t.debateCta}
@@ -66,7 +66,7 @@ async function OpinionCard({ locale, dict }: { locale: Locale; dict: Messages })
   if (!rows.length) return null;
   return (
     <div className="side-card">
-      <h4>{dict.news.sections.opinion}</h4>
+      <h2>{dict.news.sections.opinion}</h2>
       {rows.slice(0, 4).map((n) => (
         <Link key={n.id} href={`/${locale}/news/${n.id}`} className="mini-news">
           <b className="italic">{n.title}</b>

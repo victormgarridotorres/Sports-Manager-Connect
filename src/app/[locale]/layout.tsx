@@ -35,7 +35,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     <html lang={locale} className={`${inter.variable} ${manrope.variable} h-full`}>
       <body className="flex min-h-full flex-col font-sans">
         <SiteHeader locale={locale} dict={dict} />
-        <main className="flex flex-1 flex-col">{children}</main>
+        <main id="main" tabIndex={-1} className="flex flex-1 flex-col outline-none">{children}</main>
         <SiteFooter locale={locale} dict={dict} />
       </body>
     </html>

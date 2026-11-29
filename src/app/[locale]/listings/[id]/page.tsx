@@ -20,6 +20,14 @@ import { parseListingFilters } from "@/lib/listings/params";
 import { getCandidates, getListing, searchListings, type ListingDetail } from "@/lib/listings/queries";
 import { daysLeft, timeAgo } from "@/lib/listings/time";
 import { countryFlag, countryName } from "@/lib/profile/display";
+import type { Metadata } from "next";
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/listings/[id]">): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(locale)) return {};
+  const d = await getDictionary(locale);
+  return { title: d.listings.crumb };
+}
 
 export default function ListingPage({ params }: PageProps<"/[locale]/listings/[id]">) {
   return (
@@ -112,12 +120,12 @@ async function ListingView({ listing, locale, dict, account }: { listing: Listin
           <div className="flex flex-col gap-5">
             {isOwner ? <OwnerPanel listing={listing} locale={locale} dict={dict} now={now} expired={expired} candidates={candidates} /> : null}
             <section className="card-box">
-              <h3>{l.sections.about}</h3>
+              <h2>{l.sections.about}</h2>
               <p className="text-[14.5px] leading-relaxed whitespace-pre-line">{listing.description}</p>
             </section>
             {lines(listing.requirements).length ? (
               <section className="card-box">
-                <h3>{isClub ? l.sections.requirementsClub : l.sections.requirementsOther}</h3>
+                <h2>{isClub ? l.sections.requirementsClub : l.sections.requirementsOther}</h2>
                 <ul className="flex flex-col gap-2 text-[14px]">
                   {lines(listing.requirements).map((x) => <li key={x} className="flex gap-2.5"><span className="font-bold text-ok">✓</span>{x}</li>)}
                 </ul>
@@ -125,14 +133,14 @@ async function ListingView({ listing, locale, dict, account }: { listing: Listin
             ) : null}
             {lines(listing.benefits).length ? (
               <section className="card-box">
-                <h3>{isClub ? l.sections.benefitsClub : l.sections.benefitsOther}</h3>
+                <h2>{isClub ? l.sections.benefitsClub : l.sections.benefitsOther}</h2>
                 <ul className="flex flex-col gap-2 text-[14px]">
                   {lines(listing.benefits).map((x) => <li key={x} className="flex gap-2.5"><span className="font-bold text-ok">✓</span>{x}</li>)}
                 </ul>
               </section>
             ) : null}
             <section className="card-box">
-              <h3>{format(l.sections.aboutOrg, { name: listing.org_name })}</h3>
+              <h2>{format(l.sections.aboutOrg, { name: listing.org_name })}</h2>
               <div className="flex items-start gap-4">
                 <Avatar path={listing.owner_avatar} name={listing.owner_name} size={52} className="rounded-[12px]" />
                 <div className="flex flex-col gap-2 text-[14px]">
@@ -153,7 +161,7 @@ async function ListingView({ listing, locale, dict, account }: { listing: Listin
               <section id="apply" className="card-box scroll-mt-28">
                 {listing.my_application ? (
                   <div className="flex flex-col items-start gap-3 text-[14px]">
-                    <h3 className="!mb-0">{l.yourApplication}</h3>
+                    <h2 className="!mb-0">{l.yourApplication}</h2>
                     <span className={`status-pill ${listing.my_application}`}>{l.applicationStatus[listing.my_application]}</span>
                     {listing.my_message ? <p className="text-muted italic">“{listing.my_message}”</p> : null}
                     <div className="flex flex-wrap gap-2">
@@ -168,13 +176,13 @@ async function ListingView({ listing, locale, dict, account }: { listing: Listin
                   </div>
                 ) : canApply ? (
                   <>
-                    <h3>{l.applyTitle}</h3>
+                    <h2>{l.applyTitle}</h2>
                     <p className="mb-3 text-[13px] text-muted">{l.applyHint}</p>
                     <ApplyForm listingId={listing.id} t={l} errors={dict.auth.errors} />
                   </>
                 ) : (
                   <div className="flex flex-col gap-3 text-[13.5px]">
-                    <h3 className="!mb-0">{isClub ? l.applyTitle : l.contactTitle}</h3>
+                    <h2 className="!mb-0">{isClub ? l.applyTitle : l.contactTitle}</h2>
                     {!isClub && account.permissions.includes("messages.send") ? (
                       <Link href={`/${locale}/messages/new?to=${listing.owner_id}&listing=${listing.id}`} className="btn btn-gold btn-sm self-start">
                         ✉️ {dict.messages.contact}
@@ -189,7 +197,7 @@ async function ListingView({ listing, locale, dict, account }: { listing: Listin
               </section>
             ) : null}
             <section className="card-box">
-              <h3>{l.facts.title}</h3>
+              <h2>{l.facts.title}</h2>
               <dl className="flex flex-col gap-2.5 text-[13.5px]">
                 {facts.map(([label, value]) => (
                   <div key={label} className="flex justify-between gap-3 border-b border-line pb-2 last:border-0">
@@ -206,7 +214,7 @@ async function ListingView({ listing, locale, dict, account }: { listing: Listin
           <section className="mt-10">
             <h2 className="mb-4 text-xl font-extrabold text-white">{l.similar}</h2>
             <div className="tm-list">
-              {similar.rows.map((r) => <ListingRowCard key={r.id} row={r} locale={locale} dict={dict} now={now} />)}
+              {similar.rows.map((r) => <ListingRowCard key={r.id} row={r} locale={locale} dict={dict} now={now} level={3} />)}
             </div>
           </section>
         ) : null}
@@ -223,7 +231,7 @@ function OwnerPanel({ listing, locale, dict, now, expired, candidates }: {
   return (
     <section className="card-box flex flex-col gap-4 border-gold">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h3 className="!mb-0">{l.manage.title}</h3>
+        <h2 className="!mb-0">{l.manage.title}</h2>
         <span className={`status-pill ${listing.status === "active" && !expired ? "active" : "closed"}`}>
           {listing.status === "closed" ? l.closed : expired ? l.expired : format(l.manage.daysLeft, { n: left })}
         </span>

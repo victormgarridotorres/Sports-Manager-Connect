@@ -48,7 +48,7 @@ export default async function PartnersPage({ params }: PageProps<"/[locale]/part
           </div>
           <div className="card-box mt-10 flex flex-wrap items-center justify-between gap-4">
             <div className="max-w-[620px]">
-              <h3 className="!mb-1">{t.joinTitle}</h3>
+              <h2 className="!mb-1">{t.joinTitle}</h2>
               <p className="text-[14px] text-muted">{t.joinText}</p>
             </div>
             <Link href={`/${locale}/contact?topic=partners`} className="btn btn-gold">

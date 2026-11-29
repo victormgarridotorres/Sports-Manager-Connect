@@ -52,12 +52,12 @@ async function Sources({ locale, dict }: { locale: Locale; dict: Messages }) {
         {sources.map((src) => (
           <div key={src.id} className="editor-row flex-wrap">
             <div className="min-w-0 flex-1">
-              <h4>
+              <h2>
                 {src.name}{" "}
                 <span className={`status-pill ${src.active ? (src.last_error ? "err" : "ok") : ""}`}>
                   {src.active ? (src.last_error ? t.sourceError : t.active) : t.inactive}
                 </span>
-              </h4>
+              </h2>
               <p className="break-all">{src.feed_url}</p>
               <p>
                 {src.country ? `${countryFlag(src.country)} ` : "🌍 "}
@@ -93,7 +93,7 @@ async function Sources({ locale, dict }: { locale: Locale; dict: Messages }) {
         ))}
       </div>
       <section className="card-box">
-        <h3>{t.addSource}</h3>
+        <h2>{t.addSource}</h2>
         <SourceForm countries={countries} s={s} />
       </section>
     </div>

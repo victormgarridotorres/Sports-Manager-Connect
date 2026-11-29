@@ -55,7 +55,7 @@ async function Forum({ locale, dict }: { locale: Locale; dict: Messages }) {
                 {categoryIcon[c]}
               </div>
               <div>
-                <h3>{t.categories[c].name}</h3>
+                <h2>{t.categories[c].name}</h2>
                 <p>{t.categories[c].description}</p>
                 <span className="n">
                   {format(s.topics === 1 ? t.topicsCountOne : t.topicsCount, { n: fmtNumber(s.topics, locale) })} ·{" "}

@@ -85,7 +85,7 @@ async function Dashboard({ locale, dict }: { locale: Locale; dict: Messages }) {
 
           {completion ? (
             <section className="card-box">
-              <h3>{completion.percent === 100 ? d.completeDone : format(d.completeTitle, { percent: completion.percent })}</h3>
+              <h2>{completion.percent === 100 ? d.completeDone : format(d.completeTitle, { percent: completion.percent })}</h2>
               <div className="mb-5 flex items-center gap-3.5">
                 <div
                   className="h-2 flex-1 overflow-hidden rounded-full bg-paper-soft"
@@ -135,7 +135,7 @@ async function Dashboard({ locale, dict }: { locale: Locale; dict: Messages }) {
           </section>
 
           <section className="card-box">
-            <h3>{d.permissionsTitle}</h3>
+            <h2>{d.permissionsTitle}</h2>
             <ul className="grid gap-2.5 sm:grid-cols-2">
               {account.permissions.map((p) => (
                 <li key={p} className="flex items-start gap-2.5 text-[13.5px]">

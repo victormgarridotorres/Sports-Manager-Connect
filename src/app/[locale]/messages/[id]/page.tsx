@@ -9,6 +9,14 @@ import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { requireAccount } from "@/lib/auth/dal";
 import { getMessages, isUuid, listConversations, messagePrefs } from "@/lib/messages/queries";
+import type { Metadata } from "next";
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/messages/[id]">): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(locale)) return {};
+  const d = await getDictionary(locale);
+  return { title: d.messages.crumb, robots: { index: false } };
+}
 
 export default function ConversationPage({ params }: PageProps<"/[locale]/messages/[id]">) {
   return (

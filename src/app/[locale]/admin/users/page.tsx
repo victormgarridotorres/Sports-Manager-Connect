@@ -100,9 +100,9 @@ async function Users({ locale, dict, searchParams }: { locale: Locale; dict: Mes
           {rows.map((u) => (
             <Link key={u.id} href={`/${locale}/admin/users/${u.id}`} className="editor-row hover:bg-paper-soft">
               <div className="min-w-0 flex-1">
-                <h4>
+                <h2>
                   {u.display_name} {u.country ? <span aria-hidden>{countryFlag(u.country)}</span> : null}
-                </h4>
+                </h2>
                 <p className="break-all">{u.email}</p>
                 <p>
                   {dict.roles[u.role].name}

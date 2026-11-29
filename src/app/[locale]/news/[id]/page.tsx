@@ -135,7 +135,7 @@ async function Article({ locale, dict, n, preview, justPublished }: { locale: Lo
             </Suspense>
             {more.length ? (
               <div className="side-card">
-                <h4>{t.moreNews}</h4>
+                <h2>{t.moreNews}</h2>
                 {more.map((m) => (
                   <Link key={m.id} href={`/${locale}/news/${m.id}`} className="mini-news">
                     <b>{m.title}</b>
@@ -147,7 +147,7 @@ async function Article({ locale, dict, n, preview, justPublished }: { locale: Lo
               </div>
             ) : null}
             <div className="side-card">
-              <h4>{t.share}</h4>
+              <h2>{t.share}</h2>
               <ShareButtons title={n.title} labels={t.shareLabels} />
             </div>
           </aside>

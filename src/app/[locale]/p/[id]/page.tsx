@@ -17,6 +17,14 @@ import { getAccount } from "@/lib/auth/dal";
 import { ageFromBirthYear, countryFlag, countryName, languageNames } from "@/lib/profile/display";
 import { loadProfile } from "@/lib/profile/queries";
 import type { FullProfile } from "@/lib/profile/types";
+import type { Metadata } from "next";
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/p/[id]">): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(locale)) return {};
+  const d = await getDictionary(locale);
+  return { title: d.publicProfile.metaTitle };
+}
 
 export default function PublicProfilePage({ params }: PageProps<"/[locale]/p/[id]">) {
   // El perfil depende del visitante (visibilidad): todo va en Suspense.
@@ -189,7 +197,7 @@ function ProfileView({
         <div className="profile-layout">
           <div className="flex flex-col gap-5">
             <section className="card-box">
-              <h3>{role === "club" ? format(pp.aboutClub, { name: profile.display_name }) : pp.about}</h3>
+              <h2>{role === "club" ? format(pp.aboutClub, { name: profile.display_name }) : pp.about}</h2>
               {profile.bio ? (
                 <p className="mb-5 text-[14.5px] leading-relaxed whitespace-pre-line">{profile.bio}</p>
               ) : (
@@ -211,12 +219,12 @@ function ProfileView({
               <section className="card-box">
                 <div className="grid gap-6 md:grid-cols-2">
                   <div>
-                    <h3>{pp.attack}</h3>
+                    <h2>{pp.attack}</h2>
                     <PositionPitchView mode="attack" title={pp.attack} primary={player?.position ?? null}
                       secondary={player?.secondary_position ?? null} labels={o.positionsShort} />
                   </div>
                   <div>
-                    <h3>{pp.defense}</h3>
+                    <h2>{pp.defense}</h2>
                     <PositionPitchView mode="defense" title={pp.defense} primary={player?.defense_position ?? null}
                       secondary={player?.secondary_defense_position ?? null} labels={o.defenseShort} />
                   </div>
@@ -227,7 +235,7 @@ function ProfileView({
 
             {full.highlights.length ? (
               <section className="card-box">
-                <h3>{pp.highlights}</h3>
+                <h2>{pp.highlights}</h2>
                 <div className="hl-grid">
                   {full.highlights.map((h) => (
                     <VideoCard key={h.id} video={{ provider: h.provider, videoId: h.video_id }}
@@ -241,13 +249,13 @@ function ProfileView({
               <section className="card-box flex flex-col gap-5">
                 {professional?.education ? (
                   <div>
-                    <h3>{pp.education}</h3>
+                    <h2>{pp.education}</h2>
                     <p className="text-[14px] leading-relaxed whitespace-pre-line">{professional.education}</p>
                   </div>
                 ) : null}
                 {professional?.achievements ? (
                   <div>
-                    <h3>{pp.achievements}</h3>
+                    <h2>{pp.achievements}</h2>
                     <p className="text-[14px] leading-relaxed whitespace-pre-line">{professional.achievements}</p>
                   </div>
                 ) : null}
@@ -256,7 +264,7 @@ function ProfileView({
 
             {full.career.length ? (
               <section className="card-box">
-                <h3>{pp.career}</h3>
+                <h2>{pp.career}</h2>
                 <ul className="timeline">
                   {full.career.map((e) => (
                     <li key={e.id} className="tl-item">
@@ -273,7 +281,7 @@ function ProfileView({
 
             {role === "club" && full.roster.length ? (
               <section className="card-box">
-                <h3>{pp.roster}</h3>
+                <h2>{pp.roster}</h2>
                 <ul className="divide-y divide-line">
                   {full.roster.map((r) => (
                     <li key={r.id} className="flex items-center gap-3 py-2.5 text-[13.5px]">
@@ -288,14 +296,14 @@ function ProfileView({
 
             {role === "club" && club?.honours ? (
               <section className="card-box">
-                <h3>{pp.honours}</h3>
+                <h2>{pp.honours}</h2>
                 <p className="text-[14px] leading-relaxed whitespace-pre-line">{club.honours}</p>
               </section>
             ) : null}
           </div>
 
           <aside className="card-box flex flex-col gap-3 text-[13.5px]">
-            <h3 className="!mb-1">{dict.roles[role].name}</h3>
+            <h2 className="!mb-1">{dict.roles[role].name}</h2>
             <p className="text-muted">{dict.roles[role].description}</p>
             <p>
               <b>{pp.memberSinceLabel}:</b> {memberSince}

@@ -67,7 +67,7 @@ export async function HeroCard({ locale, dict }: P) {
           <div className="nc-shade" />
           <div className="nc-content">
             <span className="nc-tag">{n.competition || dict.news.sections[n.section]}</span>
-            <h4>{n.title}</h4>
+            <h2>{n.title}</h2>
             <div className="nc-meta">
               {n.country ? `${countryFlag(n.country)} ${countryName(n.country, locale)}` : `🌍 ${dict.news.global}`} · <RelativeTime iso={n.published_at} locale={locale} />
             </div>
@@ -80,7 +80,7 @@ export async function HeroCard({ locale, dict }: P) {
           <div className="nc-shade" />
           <div className="nc-content">
             <span className="nc-tag">{h.carousel.fallbackTag}</span>
-            <h4>{h.carousel.fallbackTitle}</h4>
+            <h2>{h.carousel.fallbackTitle}</h2>
             <div className="nc-meta">{h.carousel.fallbackMeta}</div>
           </div>
         </Link>,
@@ -241,7 +241,7 @@ export async function Moves({ locale, dict }: P) {
             </Link>
           </div>
           <aside className="trend-panel">
-            <h4>{panel.length ? h.panel.title : h.panel.joinTitle}</h4>
+            <h3>{panel.length ? h.panel.title : h.panel.joinTitle}</h3>
             {panel.length ? (
               <ul className="trend-list">
                 {panel.map((x) => (

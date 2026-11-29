@@ -19,7 +19,7 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Messages })
           <p className="text-[13.5px] leading-relaxed text-[#7d7f8c]">{dict.brand.description}</p>
         </div>
         <nav aria-label={dict.home.footerExplore}>
-          <h4 className="mb-4 text-[13px] font-bold tracking-[.04em] text-white uppercase">{dict.home.footerExplore}</h4>
+          <h2 className="mb-4 font-sans text-[13px] font-bold tracking-[.04em] text-white uppercase">{dict.home.footerExplore}</h2>
           <ul className="flex flex-col gap-2.5 text-[13.5px]">
             {[
               { href: "/move", label: "Move" },
@@ -39,7 +39,7 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Messages })
           </ul>
         </nav>
         <nav aria-label={dict.legal.title}>
-          <h4 className="mb-4 text-[13px] font-bold tracking-[.04em] text-white uppercase">{dict.legal.title}</h4>
+          <h2 className="mb-4 font-sans text-[13px] font-bold tracking-[.04em] text-white uppercase">{dict.legal.title}</h2>
           <ul className="flex flex-col gap-2.5 text-[13.5px]">
             {legalSlugs.map((slug) => (
               <li key={slug}>

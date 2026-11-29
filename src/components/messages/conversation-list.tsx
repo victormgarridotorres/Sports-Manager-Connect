@@ -27,7 +27,7 @@ export function ConversationList({
   return (
     <aside className="msg-list" aria-label={t.conversations}>
       <div className="msg-list-head">
-        <h3>{t.conversations}</h3>
+        <h2>{t.conversations}</h2>
         <input className="msg-search-input" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.searchPlaceholder} aria-label={t.searchPlaceholder} />
       </div>
       {conversations.length === 0 ? (

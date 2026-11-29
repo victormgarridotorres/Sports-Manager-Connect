@@ -92,7 +92,7 @@ async function Thread({ locale, dict, id, searchParams }: { locale: Locale; dict
           {sp.posted ? <Alert tone="success">{t.thread.posted}</Alert> : null}
 
           <section className="card-box" aria-labelledby="op-title">
-            <h3 id="op-title">{t.thread.original}</h3>
+            <h2 id="op-title">{t.thread.original}</h2>
             <article className="thread-post">
               {a.avatar}
               <div className="thread-post-body">
@@ -128,9 +128,9 @@ async function Thread({ locale, dict, id, searchParams }: { locale: Locale; dict
           </section>
 
           <section className="card-box" aria-labelledby="replies-title">
-            <h3 id="replies-title">
+            <h2 id="replies-title">
               {t.thread.replies} <span className="text-[13px] font-semibold text-muted">({topic.reply_count})</span>
-            </h3>
+            </h2>
             {posts.length ? (
               <div>
                 {posts.map((p) => (
@@ -146,7 +146,7 @@ async function Thread({ locale, dict, id, searchParams }: { locale: Locale; dict
           </section>
 
           <section className="card-box" aria-labelledby="reply-title">
-            <h3 id="reply-title">{t.thread.yourReply}</h3>
+            <h2 id="reply-title">{t.thread.yourReply}</h2>
             {topic.locked ? (
               <p className="text-[13.5px] text-muted">🔒 {t.thread.lockedHint}</p>
             ) : topic.hidden ? (

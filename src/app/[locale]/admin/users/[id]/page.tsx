@@ -72,9 +72,9 @@ async function Detail({ locale, dict, id }: { locale: Locale; dict: Messages; id
       <div className="flex min-w-0 flex-col gap-5">
         <section className="card-box">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-            <h3 className="!m-0">
+            <h2 className="!m-0">
               {u.display_name} {u.suspended_at ? <span className="status-pill err">{t.users.suspendedBadge}</span> : null}
-            </h3>
+            </h2>
             <Link href={`/${locale}/p/${u.id}`} className="btn btn-ghost-light btn-sm">
               {t.user.viewProfile}
             </Link>
@@ -89,14 +89,14 @@ async function Detail({ locale, dict, id }: { locale: Locale; dict: Messages; id
           </dl>
         </section>
         <section className="card-box">
-          <h3>{t.log.title}</h3>
+          <h2>{t.log.title}</h2>
           <LogList entries={log} locale={locale} dict={dict} />
         </section>
       </div>
       <aside className="flex flex-col gap-5">
         {u.role === "club" || u.role === "professional" ? (
           <section className="card-box">
-            <h3>{t.verification.title}</h3>
+            <h2>{t.verification.title}</h2>
             <p className="mb-3 text-[13px]">
               {t.verification.current}: <b>{dict.verification[u.verification_status]}</b>
             </p>
@@ -104,14 +104,14 @@ async function Detail({ locale, dict, id }: { locale: Locale; dict: Messages; id
           </section>
         ) : null}
         <section className="card-box">
-          <h3>{t.staff.title}</h3>
+          <h2>{t.staff.title}</h2>
           {(["admin", "editor", "moderator"] as const).map((r) => (
             <StaffToggle key={r} userId={u.id} role={r} on={r === "admin" ? u.is_admin : r === "editor" ? u.is_editor : u.is_moderator} label={t.staff.roles[r]} t={t} errors={e} />
           ))}
         </section>
         {!isMe ? (
           <section className="card-box">
-            <h3>{t.suspension.title}</h3>
+            <h2>{t.suspension.title}</h2>
             <SuspendForm userId={u.id} suspended={!!u.suspended_at} reason={u.suspension_reason} t={t} errors={e} />
           </section>
         ) : null}

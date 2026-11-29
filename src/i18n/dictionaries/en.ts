@@ -18,6 +18,8 @@ const en: Messages = {
     language: "Language",
     account: "Account menu",
     plans: "Plans",
+    menu: "Main menu",
+    skip: "Skip to content",
   },
   home: {
     title: "The global *handball* ecosystem starts here.",
@@ -549,6 +551,7 @@ const en: Messages = {
     "cancel": "Cancel"
   },
   publicProfile: {
+    "metaTitle": "Profile",
     "unavailableTitle": "Profile not available",
     "unavailableBody": "This profile doesn't exist or its owner has chosen to show it only to verified clubs and professionals.",
     "foundedIn": "Founded in {year}",
@@ -1366,6 +1369,13 @@ const en: Messages = {
     "marketing": "I'd like to receive Sports Manager Connect news by email (optional).",
     "accept": "Accept and continue",
     "notInterested": "Don't want to continue on the new website? Write to us and we'll delete your account:"
+  },
+  notFound: {
+    meta: "Page not found",
+    eyebrow: "Error 404",
+    title: "We couldn't find this *page*",
+    lead: "The link may be outdated or the page may have moved. Try one of these sections:",
+    home: "Back to home",
   },
   common: {
     loading: "Loading…",

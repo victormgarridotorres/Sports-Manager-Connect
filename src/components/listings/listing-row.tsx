@@ -10,7 +10,8 @@ import { Avatar } from "../profile/avatar";
 import { ListingTitle } from "./listing-title";
 
 /** Fila del tablón (prototipo: .offer-row). */
-export function ListingRowCard({ row, locale, dict, now }: { row: Row; locale: Locale; dict: Messages; now: Date }) {
+export function ListingRowCard({ row, locale, dict, now, level = 2 }: { row: Row; locale: Locale; dict: Messages; now: Date; level?: 2 | 3 }) {
+  const H = level === 2 ? "h2" : "h3";
   const l = dict.listings;
   const country = row.country ? `${countryFlag(row.country)} ${countryName(row.country, locale)}` : `🌍 ${l.international}`;
   const expired = new Date(row.expires_at) <= now;
@@ -20,11 +21,11 @@ export function ListingRowCard({ row, locale, dict, now }: { row: Row; locale: L
       <div className="offer-row-id">
         <div className="row-top">
           <span className={`offer-type ${listingAccent[row.type]}`}>{l.types[row.type]}</span>
-          <h4>
+          <H>
             <Link href={`/${locale}/listings/${row.id}`}>
               <ListingTitle title={row.title} highlight={row.highlight} />
             </Link>
-          </h4>
+          </H>
         </div>
         <p className="row-org">
           {[row.org_name, row.league, row.subtitle].filter(Boolean).join(" · ")}

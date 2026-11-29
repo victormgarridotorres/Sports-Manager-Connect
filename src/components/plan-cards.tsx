@@ -14,7 +14,7 @@ export function PlanCards({ locale, dict }: { locale: Locale; dict: Messages }) 
           const r = dict.roles[role];
           return (
             <article key={role} className="price-card">
-              <h3>{r.name}</h3>
+              <h2>{r.name}</h2>
               <p className="tag">{r.tagline}</p>
               <PlanPrice role={role} locale={locale} t={s} />
               <ul className="price-feats">

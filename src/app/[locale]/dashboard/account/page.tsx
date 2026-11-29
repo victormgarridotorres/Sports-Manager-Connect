@@ -50,7 +50,7 @@ async function AccountSettings({ locale, dict }: { locale: Locale; dict: Message
   return (
     <div className="flex flex-col gap-5">
       <section className="card-box">
-        <h3>{a.preferencesTitle}</h3>
+        <h2>{a.preferencesTitle}</h2>
         <PreferencesForm
           locale={locale}
           current={{
@@ -63,15 +63,15 @@ async function AccountSettings({ locale, dict }: { locale: Locale; dict: Message
       </section>
       {account.permissions.includes("messages.send") ? <MessageSettings userId={account.id} dict={dict} /> : null}
       <section className="card-box">
-        <h3>{a.emailTitle}</h3>
+        <h2>{a.emailTitle}</h2>
         <EmailForm locale={locale} email={account.email ?? ""} t={t} />
       </section>
       <section className="card-box">
-        <h3>{a.passwordTitle}</h3>
+        <h2>{a.passwordTitle}</h2>
         <PasswordForm t={t} />
       </section>
       <section className="card-box danger-zone flex flex-col gap-3">
-        <h3 className="!mb-0">{a.deleteTitle}</h3>
+        <h2 className="!mb-0">{a.deleteTitle}</h2>
         <p className="text-[13.5px] text-ink">{a.deleteBody}</p>
         <DeleteAccountForm locale={locale} t={t} />
       </section>
@@ -84,7 +84,7 @@ async function MessageSettings({ userId, dict }: { userId: string; dict: Message
   const t = dict.messages;
   return (
     <section className="card-box flex flex-col gap-4">
-      <h3 className="!mb-0">{t.settingsTitle}</h3>
+      <h2 className="!mb-0">{t.settingsTitle}</h2>
       <form action={setAcceptMessages} className="flex flex-wrap items-center justify-between gap-3">
         <label className="form-check">
           <input type="checkbox" name="accept" defaultChecked={prefs.acceptMessages} />

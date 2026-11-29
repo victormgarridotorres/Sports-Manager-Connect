@@ -154,9 +154,9 @@ export function ListingForm({
           <div className="offer-row-id">
             <div className="row-top">
               <span className={`offer-type ${listingAccent[v.type]}`}>{l.types[v.type]}</span>
-              <h4>
+              <h2>
                 <ListingTitle title={v.title || l.form.titlePreviewEmpty} highlight={v.highlight || null} />
-              </h4>
+              </h2>
             </div>
             <p className="row-org">{[v.org_name, v.league, v.subtitle].filter(Boolean).join(" · ")}</p>
             <div className="offer-row-tags !mt-1 !flex-none">

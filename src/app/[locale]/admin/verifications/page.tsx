@@ -49,9 +49,9 @@ async function Queue({ locale, dict }: { locale: Locale; dict: Messages }) {
         u ? (
           <article key={u.id} className="card-box flex flex-wrap items-start gap-5">
             <div className="min-w-0 flex-1">
-              <h3 className="!mb-1">
+              <h2 className="!mb-1">
                 {u.display_name} {u.country ? <span aria-label={countryName(u.country, locale) ?? undefined}>{countryFlag(u.country)}</span> : null}
-              </h3>
+              </h2>
               <p className="text-[13px] text-muted">
                 {dict.roles[u.role].name} · {u.email} · {format(t.users.joined, { date: new Date(u.created_at).toLocaleDateString(locale, { day: "numeric", month: "short" }) })}
               </p>

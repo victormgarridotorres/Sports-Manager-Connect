@@ -19,6 +19,8 @@ const es = {
     language: "Idioma",
     account: "Menú de la cuenta",
     plans: "Planes",
+    menu: "Menú principal",
+    skip: "Saltar al contenido",
   },
   home: {
     title: "El ecosistema global del *balonmano* empieza aquí.",
@@ -551,6 +553,7 @@ const es = {
     "cancel": "Cancelar"
   },
   publicProfile: {
+    "metaTitle": "Perfil",
     "unavailableTitle": "Perfil no disponible",
     "unavailableBody": "Este perfil no existe o su dueño ha decidido que solo lo vean clubes y profesionales verificados.",
     "foundedIn": "Fundado en {year}",
@@ -1368,6 +1371,13 @@ const es = {
     "marketing": "Quiero recibir novedades de Sports Manager Connect por email (opcional).",
     "accept": "Aceptar y entrar",
     "notInterested": "¿No quieres seguir en la nueva web? Escríbenos y borraremos tu cuenta:"
+  },
+  notFound: {
+    meta: "Página no encontrada",
+    eyebrow: "Error 404",
+    title: "No encontramos esta *página*",
+    lead: "Puede que el enlace sea antiguo o que la página se haya movido. Prueba con alguna de estas secciones:",
+    home: "Volver al inicio",
   },
   common: {
     loading: "Cargando…",

@@ -98,7 +98,7 @@ async function Board({ locale, dict, searchParams }: { locale: Locale; dict: Mes
             <p className="mb-4 text-[13px] text-on-dark-muted">{l.archiveHint}</p>
             <div className="tm-list opacity-90">
               {archive.map((r) => (
-                <ListingRowCard key={r.id} row={r} locale={locale} dict={dict} now={now} />
+                <ListingRowCard key={r.id} row={r} locale={locale} dict={dict} now={now} level={3} />
               ))}
             </div>
           </section>

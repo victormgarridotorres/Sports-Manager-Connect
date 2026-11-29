@@ -63,7 +63,7 @@ export default async function SignupRolePage({ params }: PageProps<"/[locale]/si
             <div className="cat-icon cat-icon-sm">
               <RoleIcon role={role} />
             </div>
-            <h3>{r.name}</h3>
+            <h2>{r.name}</h2>
             <p className="mb-3 text-[13px] text-on-dark-muted">{r.tagline}</p>
             <PlanPrice role={role} locale={locale} t={s} />
             <ul className="price-feats !mb-5">
