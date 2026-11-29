@@ -9,6 +9,7 @@ import { isLegalSlug } from "@/content/legal";
 import { legacyNewsSlugs } from "@/content/legacy-news";
 import { roles } from "@/lib/auth/permissions";
 import { isForumCategory } from "@/lib/forum/options";
+import { markNoIndex, previewLock } from "@/lib/preview-lock";
 import { redirectWithCookies, updateSession } from "@/lib/supabase/proxy";
 
 // Rutas (sin el prefijo de idioma) que exigen sesión.
@@ -20,6 +21,13 @@ const matches = (path: string, list: string[]) =>
   list.some((p) => path === p || path.startsWith(`${p}/`));
 
 export async function proxy(request: NextRequest) {
+  // Web aún privada (SITE_PASSWORD): primero el candado.
+  const locked = await previewLock(request);
+  if (locked) return locked;
+  return markNoIndex(await route(request));
+}
+
+async function route(request: NextRequest): Promise<NextResponse> {
   const { pathname, search } = request.nextUrl;
 
   // /auth/* (callbacks de Supabase) no lleva idioma; sólo refrescamos la sesión.
