@@ -8,7 +8,7 @@ import { getDictionary } from "@/i18n/get-dictionary";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/dashboard/profile">): Promise<Metadata> {
   const { locale } = await params;
-  return hasLocale(locale) ? { title: (await getDictionary(locale)).profile.nav.profile } : {};
+  return hasLocale(locale) ? { title: (await getDictionary(locale)).profile.nav.profile, robots: { index: false } } : {};
 }
 
 export default async function EditProfilePage({ params }: PageProps<"/[locale]/dashboard/profile">) {

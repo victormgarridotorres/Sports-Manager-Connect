@@ -15,7 +15,7 @@ type Props = PageProps<"/[locale]/community/new">;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!hasLocale(locale)) return {};
-  return { title: (await getDictionary(locale)).community.form.crumb };
+  return { title: (await getDictionary(locale)).community.form.crumb, robots: { index: false } };
 }
 
 export default async function NewTopicPage({ params, searchParams }: Props) {

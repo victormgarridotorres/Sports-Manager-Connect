@@ -1379,6 +1379,14 @@ const es = {
     lead: "Puede que el enlace sea antiguo o que la página se haya movido. Prueba con alguna de estas secciones:",
     home: "Volver al inicio",
   },
+  seo: {
+    plans: "Todos los perfiles son gratis el primer año. Compara los planes para jugadores, profesionales, agentes y clubes de balonmano en Sports Manager Connect.",
+    login: "Entra en Sports Manager Connect para gestionar tu perfil de balonmano, tus mensajes, anuncios y candidaturas.",
+    signup: "Crea gratis tu perfil de jugador/a, profesional, agente o club de balonmano y conecta con todo el mundo del balonmano.",
+    signupRole: "Regístrate gratis como {role} en Sports Manager Connect: perfil verificado, Move, ofertas y mensajes directos.",
+    legal: "{doc} de Sports Manager Connect: cómo funciona la plataforma y cómo tratamos tus datos.",
+    ogAlt: "Sports Manager Connect: la comunidad global del balonmano",
+  },
   common: {
     loading: "Cargando…",
   },

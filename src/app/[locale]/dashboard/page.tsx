@@ -18,7 +18,7 @@ import { loadProfile } from "@/lib/profile/queries";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/dashboard">): Promise<Metadata> {
   const { locale } = await params;
-  return hasLocale(locale) ? { title: (await getDictionary(locale)).nav.dashboard } : {};
+  return hasLocale(locale) ? { title: (await getDictionary(locale)).nav.dashboard, robots: { index: false } } : {};
 }
 
 export default async function DashboardPage({ params }: PageProps<"/[locale]/dashboard">) {

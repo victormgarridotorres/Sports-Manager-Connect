@@ -18,7 +18,7 @@ type Tab = (typeof tabs)[number];
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/listings/mine">): Promise<Metadata> {
   const { locale } = await params;
-  return hasLocale(locale) ? { title: (await getDictionary(locale)).listings.mine } : {};
+  return hasLocale(locale) ? { title: (await getDictionary(locale)).listings.mine, robots: { index: false } } : {};
 }
 
 export default async function MyListingsPage({ params, searchParams }: PageProps<"/[locale]/listings/mine">) {

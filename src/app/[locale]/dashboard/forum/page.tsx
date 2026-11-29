@@ -16,7 +16,7 @@ type Props = PageProps<"/[locale]/dashboard/forum">;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!hasLocale(locale)) return {};
-  return { title: (await getDictionary(locale)).community.identity.crumb };
+  return { title: (await getDictionary(locale)).community.identity.crumb, robots: { index: false } };
 }
 
 export default async function ForumIdentityPage({ params, searchParams }: Props) {

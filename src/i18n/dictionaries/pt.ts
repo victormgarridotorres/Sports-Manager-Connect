@@ -1377,6 +1377,14 @@ const pt: Messages = {
     lead: "O link pode estar desatualizado ou a página pode ter mudado de lugar. Experimente uma destas secções:",
     home: "Voltar ao início",
   },
+  seo: {
+    plans: "Todos os perfis são gratuitos no primeiro ano. Compara os planos para jogadores, profissionais, agentes e clubes de andebol no Sports Manager Connect.",
+    login: "Entra no Sports Manager Connect para gerir o teu perfil de andebol, mensagens, anúncios e candidaturas.",
+    signup: "Cria gratuitamente o teu perfil de jogador/a, profissional, agente ou clube de andebol e liga-te a todo o mundo do andebol.",
+    signupRole: "Regista-te gratuitamente como {role} no Sports Manager Connect: perfil verificado, Move, ofertas e mensagens diretas.",
+    legal: "{doc} do Sports Manager Connect: como funciona a plataforma e como tratamos os teus dados.",
+    ogAlt: "Sports Manager Connect: a comunidade global do andebol",
+  },
   common: {
     loading: "A carregar…",
   },

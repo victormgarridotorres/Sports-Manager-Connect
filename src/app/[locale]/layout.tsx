@@ -5,7 +5,10 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { hasLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
+import { getSiteUrl } from "@/lib/supabase/env";
 import "./globals.css";
+
+const ogLocale = { es: "es_ES", en: "en_GB", fr: "fr_FR", de: "de_DE", pt: "pt_PT" } as const;
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext"] });
 const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin", "latin-ext"], weight: ["600", "700", "800"] });
@@ -21,8 +24,11 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
   return {
     title: { default: dict.meta.title, template: `%s · ${dict.meta.title}` },
     description: dict.meta.description,
-    icons: { icon: "/brand/logo.png" },
+    metadataBase: new URL(getSiteUrl()),
     alternates: { languages: Object.fromEntries(locales.map((l) => [l, `/${l}`])) },
+    openGraph: { siteName: dict.meta.title, type: "website", locale: ogLocale[locale] },
+    twitter: { card: "summary_large_image" },
+    manifest: "/manifest.webmanifest",
   };
 }
 

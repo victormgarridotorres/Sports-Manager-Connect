@@ -14,7 +14,7 @@ import { messagePrefs } from "@/lib/messages/queries";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/dashboard/account">): Promise<Metadata> {
   const { locale } = await params;
-  return hasLocale(locale) ? { title: (await getDictionary(locale)).profile.nav.account } : {};
+  return hasLocale(locale) ? { title: (await getDictionary(locale)).profile.nav.account, robots: { index: false } } : {};
 }
 
 export default async function AccountPage({ params }: PageProps<"/[locale]/dashboard/account">) {

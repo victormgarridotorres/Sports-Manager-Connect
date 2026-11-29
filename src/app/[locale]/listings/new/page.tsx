@@ -15,7 +15,7 @@ import { loadProfile } from "@/lib/profile/queries";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/listings/new">): Promise<Metadata> {
   const { locale } = await params;
-  return hasLocale(locale) ? { title: (await getDictionary(locale)).listings.form.pageTitle.replace(/\*/g, "") } : {};
+  return hasLocale(locale) ? { title: (await getDictionary(locale)).listings.form.pageTitle.replace(/\*/g, ""), robots: { index: false } } : {};
 }
 
 export default async function NewListingPage({ params }: PageProps<"/[locale]/listings/new">) {

@@ -16,7 +16,7 @@ import { searchMove } from "@/lib/move/queries";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/favorites">): Promise<Metadata> {
   const { locale } = await params;
-  return hasLocale(locale) ? { title: (await getDictionary(locale)).favorites.crumb } : {};
+  return hasLocale(locale) ? { title: (await getDictionary(locale)).favorites.crumb, robots: { index: false } } : {};
 }
 
 export default async function FavoritesPage({ params, searchParams }: PageProps<"/[locale]/favorites">) {

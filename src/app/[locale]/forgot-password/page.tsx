@@ -7,7 +7,7 @@ import { getDictionary } from "@/i18n/get-dictionary";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/forgot-password">): Promise<Metadata> {
   const { locale } = await params;
-  return hasLocale(locale) ? { title: (await getDictionary(locale)).auth.forgot.title } : {};
+  return hasLocale(locale) ? { title: (await getDictionary(locale)).auth.forgot.title, robots: { index: false } } : {};
 }
 
 export default async function ForgotPasswordPage({ params }: PageProps<"/[locale]/forgot-password">) {

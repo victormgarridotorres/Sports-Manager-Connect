@@ -7,7 +7,9 @@ import { getDictionary } from "@/i18n/get-dictionary";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/login">): Promise<Metadata> {
   const { locale } = await params;
-  return hasLocale(locale) ? { title: (await getDictionary(locale)).auth.login.title } : {};
+  if (!hasLocale(locale)) return {};
+  const d = await getDictionary(locale);
+  return { title: d.auth.login.title, description: d.seo.login };
 }
 
 export default async function LoginPage({ params }: PageProps<"/[locale]/login">) {

@@ -7,7 +7,9 @@ import { getDictionary } from "@/i18n/get-dictionary";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/signup">): Promise<Metadata> {
   const { locale } = await params;
-  return hasLocale(locale) ? { title: (await getDictionary(locale)).auth.signup.crumb } : {};
+  if (!hasLocale(locale)) return {};
+  const d = await getDictionary(locale);
+  return { title: d.auth.signup.crumb, description: d.seo.signup };
 }
 
 /** Paso 1: elegir el tipo de perfil (equivale a "Planes" en el prototipo). */

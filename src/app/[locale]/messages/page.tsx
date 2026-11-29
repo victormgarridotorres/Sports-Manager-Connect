@@ -13,7 +13,7 @@ import { listConversations } from "@/lib/messages/queries";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/messages">): Promise<Metadata> {
   const { locale } = await params;
-  return hasLocale(locale) ? { title: (await getDictionary(locale)).messages.crumb } : {};
+  return hasLocale(locale) ? { title: (await getDictionary(locale)).messages.crumb, robots: { index: false } } : {};
 }
 
 export default async function InboxPage({ params }: PageProps<"/[locale]/messages">) {

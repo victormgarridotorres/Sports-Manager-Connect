@@ -1377,6 +1377,14 @@ const en: Messages = {
     lead: "The link may be outdated or the page may have moved. Try one of these sections:",
     home: "Back to home",
   },
+  seo: {
+    plans: "Every profile is free for the first year. Compare the plans for handball players, professionals, agents and clubs on Sports Manager Connect.",
+    login: "Sign in to Sports Manager Connect to manage your handball profile, messages, listings and applications.",
+    signup: "Create your free handball player, professional, agent or club profile and connect with the whole handball world.",
+    signupRole: "Sign up for free as {role} on Sports Manager Connect: verified profile, Move, listings and direct messages.",
+    legal: "{doc} of Sports Manager Connect: how the platform works and how we handle your data.",
+    ogAlt: "Sports Manager Connect: the global handball community",
+  },
   common: {
     loading: "Loading…",
   },

@@ -7,7 +7,9 @@ import { getDictionary } from "@/i18n/get-dictionary";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/plans">): Promise<Metadata> {
   const { locale } = await params;
-  return hasLocale(locale) ? { title: (await getDictionary(locale)).plans.crumb } : {};
+  if (!hasLocale(locale)) return {};
+  const d = await getDictionary(locale);
+  return { title: d.plans.crumb, description: d.seo.plans };
 }
 
 export default async function PlansPage({ params }: PageProps<"/[locale]/plans">) {

@@ -1377,6 +1377,14 @@ const de: Messages = {
     lead: "Der Link ist vielleicht veraltet oder die Seite wurde verschoben. Versuche einen dieser Bereiche:",
     home: "Zur Startseite",
   },
+  seo: {
+    plans: "Alle Profile sind im ersten Jahr kostenlos. Vergleiche die Tarife für Handballspieler, Fachleute, Berater und Vereine auf Sports Manager Connect.",
+    login: "Melde dich bei Sports Manager Connect an, um dein Handballprofil, Nachrichten, Anzeigen und Bewerbungen zu verwalten.",
+    signup: "Erstelle kostenlos dein Profil als Handballspieler, Fachkraft, Berater oder Verein und vernetze dich mit der ganzen Handballwelt.",
+    signupRole: "Registriere dich kostenlos als {role} bei Sports Manager Connect: verifiziertes Profil, Move, Anzeigen und Direktnachrichten.",
+    legal: "{doc} von Sports Manager Connect: wie die Plattform funktioniert und wie wir mit deinen Daten umgehen.",
+    ogAlt: "Sports Manager Connect: die globale Handball-Community",
+  },
   common: {
     loading: "Wird geladen…",
   },

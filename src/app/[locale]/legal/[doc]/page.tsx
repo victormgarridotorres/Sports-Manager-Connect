@@ -13,7 +13,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/[locale]/legal/[doc]">): Promise<Metadata> {
   const { locale, doc } = await params;
   if (!hasLocale(locale) || !isLegalSlug(doc)) return {};
-  return { title: (await getDictionary(locale)).legal.docs[doc] };
+  const d = await getDictionary(locale);
+  return { title: d.legal.docs[doc], description: d.seo.legal.replace("{doc}", d.legal.docs[doc]) };
 }
 
 export default async function LegalPage({ params }: PageProps<"/[locale]/legal/[doc]">) {

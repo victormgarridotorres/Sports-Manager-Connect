@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/signup/[
   const { locale, role } = await params;
   if (!hasLocale(locale) || !isRole(role)) return {};
   const dict = await getDictionary(locale);
-  return { title: `${dict.auth.signup.crumb} · ${dict.roles[role].name}` };
+  return { title: `${dict.auth.signup.crumb} · ${dict.roles[role].name}`, description: dict.seo.signupRole.replace("{role}", dict.roles[role].name) };
 }
 
 /** Paso 2: datos de la cuenta + resumen del perfil elegido (prototipo: "Registro"). */

@@ -9,7 +9,7 @@ import { requireAccount } from "@/lib/auth/dal";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/reset-password">): Promise<Metadata> {
   const { locale } = await params;
-  return hasLocale(locale) ? { title: (await getDictionary(locale)).auth.reset.title } : {};
+  return hasLocale(locale) ? { title: (await getDictionary(locale)).auth.reset.title, robots: { index: false } } : {};
 }
 
 export default async function ResetPasswordPage({ params }: PageProps<"/[locale]/reset-password">) {
