@@ -59,11 +59,12 @@ const memberLine = (m: Pick<NewMember, "role" | "player_position" | "current_clu
 export async function HeroCard({ locale, dict }: P) {
   const h = dict.home;
   const [news, moves, listings, members, stats] = await Promise.all([latestNews(4), homeMoves(4), homeListings(3), newMembers(2), homeStats()]);
+  // Cada noticia con su foto; las genéricas solo si no tiene (nunca una foto de otro equipo).
   const photos = ["/home/nc-g1.jpg", "/home/nc-g2.jpg", "/home/nc-g3.jpg"];
   const slides = news.length
     ? news.map((n, i) => (
         <Link key={n.id} href={`/${locale}/news/${n.id}`} className="absolute inset-0 block">
-          <div className="nc-bg" style={{ backgroundImage: `url(${photos[i % photos.length]})` }} />
+          <div className="nc-bg" style={{ backgroundImage: `url(${n.image_url ?? photos[i % photos.length]})` }} />
           <div className="nc-shade" />
           <div className="nc-content">
             <span className="nc-tag">{n.competition || dict.news.sections[n.section]}</span>

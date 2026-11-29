@@ -26,7 +26,8 @@ export type NewsArticle = NewsCard & { body: string | null; source_url: string |
 
 const CARD = "id, section, country, competition, language, title, summary, source_name, author_name, image_url, published_at";
 
-export type NewsFilters = { section?: NewsSection; country?: string; page?: number };
+/** excludeOpinion: en la portada la opinión va en su columna, no mezclada con la información. */
+export type NewsFilters = { section?: NewsSection; country?: string; page?: number; excludeOpinion?: boolean };
 
 export async function listNews(f: NewsFilters): Promise<{ rows: NewsCard[]; total: number }> {
   "use cache";
@@ -35,6 +36,7 @@ export async function listNews(f: NewsFilters): Promise<{ rows: NewsCard[]; tota
   const page = f.page ?? 1;
   let q = anon().from("news_articles").select(CARD, { count: "exact" }).order("published_at", { ascending: false });
   if (f.section) q = q.eq("section", f.section);
+  else if (f.excludeOpinion) q = q.neq("section", "opinion");
   if (f.country === "global") q = q.is("country", null);
   else if (f.country) q = q.eq("country", f.country);
   const { data, count, error } = await q.range((page - 1) * NEWS_PAGE_SIZE, page * NEWS_PAGE_SIZE - 1);

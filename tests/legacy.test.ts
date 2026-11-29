@@ -1,22 +1,25 @@
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { legacyNews } from "@/content/legacy-news";
+import { legacyNewsSlugs } from "@/content/legacy-news";
 
-const sql = readFileSync("supabase/migrations/20261205000000_legacy_news.sql", "utf8");
+const imported = readFileSync("supabase/migrations/20261205000000_legacy_news.sql", "utf8");
+const cleanup = readFileSync("supabase/migrations/20261209000000_news_cleanup.sql", "utf8");
+const proxy = readFileSync("src/proxy.ts", "utf8");
 
-describe("noticias de la web anterior", () => {
-  it("las 72 direcciones antiguas apuntan a una noticia importada", () => {
-    const ids = Object.values(legacyNews);
+describe("noticias de la web anterior (retiradas)", () => {
+  it("se borran las 72 que se importaron", () => {
+    const ids = [...imported.matchAll(/^\s*\('([0-9a-f-]{36})', 'published'/gm)].map((m) => m[1]);
     expect(ids).toHaveLength(72);
-    for (const id of ids) expect(sql).toContain(`'${id}'`);
+    for (const id of ids) expect(cleanup).toContain(`'${id}'`);
+    expect(cleanup).toMatch(/^delete from public\.news_articles/m);
   });
-  it("la importación se puede repetir sin duplicar y conserva las fechas", () => {
-    expect(sql).toContain("on conflict (id) do nothing");
-    expect(sql).toMatch(/disable trigger news_articles_before_write[\s\S]*enable trigger news_articles_before_write/);
+  it("sus direcciones antiguas llevan a la sección Noticias", () => {
+    expect(legacyNewsSlugs.size).toBe(72);
+    expect(proxy).toContain('if (legacyNewsSlugs.has(slug)) return "/es/news";');
   });
-  it("todas las fotos referenciadas existen", () => {
-    const imgs = [...sql.matchAll(/'(\/news\/legacy\/\d+\.webp)'/g)].map((m) => m[1]);
-    expect(imgs.length).toBeGreaterThan(60);
-    for (const i of imgs) expect(existsSync(`public${i}`), i).toBe(true);
+  it("no se borra ninguna de las noticias nuevas", () => {
+    const fresh = readFileSync("supabase/migrations/20261208000000_news_nov2026.sql", "utf8");
+    const del = cleanup.slice(0, cleanup.indexOf(");"));
+    for (const [, id] of fresh.matchAll(/^\s*\('([0-9a-f-]{36})'/gm)) expect(del).not.toContain(id);
   });
 });

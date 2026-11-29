@@ -6,7 +6,7 @@ import {
   negotiateLocale,
 } from "@/i18n/config";
 import { isLegalSlug } from "@/content/legal";
-import { legacyNews } from "@/content/legacy-news";
+import { legacyNewsSlugs } from "@/content/legacy-news";
 import { roles } from "@/lib/auth/permissions";
 import { isForumCategory } from "@/lib/forum/options";
 import { redirectWithCookies, updateSession } from "@/lib/supabase/proxy";
@@ -128,7 +128,7 @@ function legacyRedirect(pathname: string): string | null {
   const parts = pathname.split("/").filter(Boolean);
   if (parts.length === 1) {
     const slug = decodeURIComponent(parts[0]).toLowerCase();
-    if (legacyNews[slug]) return `/es/news/${legacyNews[slug]}`;
+    if (legacyNewsSlugs.has(slug)) return "/es/news";
     if (legacyPages[slug]) return legacyPages[slug];
   }
   if (parts.length >= 2 && legacySections[parts[0]]) return legacySections[parts[0]];

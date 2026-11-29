@@ -76,29 +76,3 @@ export function NewsRiverItem({ n, locale, t }: { n: NewsCard; locale: Locale; t
     </Link>
   );
 }
-
-export function NewsTicker({ items, locale, t }: { items: NewsCard[]; locale: Locale; t: T }) {
-  if (!items.length) return null;
-  // Se duplica la lista para que el desplazamiento sea continuo; la copia se oculta a lectores de pantalla.
-  return (
-    <div className="newsticker-bar">
-      <div className="newsticker-badge">
-        <i aria-hidden /> {t.breaking}
-      </div>
-      <div className="ticker-wrap">
-        <div className="ticker-track">
-          {items.map((n) => (
-            <Link key={n.id} href={`/${locale}/news/${n.id}`}>
-              {n.title}
-            </Link>
-          ))}
-          {items.map((n) => (
-            <Link key={`dup-${n.id}`} href={`/${locale}/news/${n.id}`} aria-hidden tabIndex={-1}>
-              {n.title}
-            </Link>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
